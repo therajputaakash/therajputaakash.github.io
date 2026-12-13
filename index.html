@@ -1,27 +1,76 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="tsukuyomi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aakash Singh Rajput | Official Profile</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <title>Aakash Singh Rajput (@therajputaakash) — Shinobi Identity Stage</title>
+  <!-- Google Fonts: Cinzel, Space Grotesk, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #050307;
-      --surface: rgba(16, 10, 18, 0.76);
-      --surface-hover: rgba(30, 14, 22, 0.9);
-      --gold-bright: #fff1c2;
-      --gold-light: #f3d689;
-      --gold: #d4af37;
-      --gold-dark: #8c6614;
-      --crimson: #dc2626;
-      --crimson-glow: rgba(220, 38, 38, 0.45);
-      --border-gold: rgba(212, 175, 55, 0.3);
-      --border-gold-strong: rgba(243, 214, 137, 0.68);
-      --text: #f8f5ee;
-      --muted: #b0a49b;
+    /* ========================================================================
+       1. DESIGN TOKENS & 3-MODE ATMOSPHERE SYSTEM (ZERO BLUR, CRISP SURFACES)
+       ======================================================================== */
+    :root,
+    [data-theme="tsukuyomi"] {
+      --bg-base: #06030a;
+      --bg-radial: radial-gradient(circle at 22% 28%, #2e0510 0%, #10030a 52%, #050208 100%);
+      --grid-line: rgba(239, 68, 68, 0.045);
+      --surface-1: rgba(14, 13, 20, 0.94);
+      --surface-2: rgba(22, 19, 31, 0.95);
+      --surface-pill: rgba(239, 68, 68, 0.11);
+      --border-subtle: rgba(239, 68, 68, 0.24);
+      --border-strong: rgba(239, 68, 68, 0.68);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-primary: #ef4444;
+      --accent-secondary: #991b1b;
+      --accent-glow: rgba(239, 68, 68, 0.18);
+      --torii-fill: #070309;
+      --torii-stroke: rgba(239, 68, 68, 0.35);
+      --card-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.82);
+    }
+
+    [data-theme="akatsuki-gold"] {
+      --bg-base: #080604;
+      --bg-radial: radial-gradient(circle at 22% 28%, #2c1606 0%, #120904 54%, #060403 100%);
+      --grid-line: rgba(245, 158, 11, 0.045);
+      --surface-1: rgba(18, 14, 11, 0.94);
+      --surface-2: rgba(28, 21, 16, 0.95);
+      --surface-pill: rgba(245, 158, 11, 0.12);
+      --border-subtle: rgba(245, 158, 11, 0.28);
+      --border-strong: rgba(245, 158, 11, 0.72);
+      --text-primary: #fffbeb;
+      --text-secondary: #e7e5e4;
+      --text-muted: #a8a29e;
+      --accent-primary: #f59e0b;
+      --accent-secondary: #dc2626;
+      --accent-glow: rgba(245, 158, 11, 0.20);
+      --torii-fill: #090604;
+      --torii-stroke: rgba(245, 158, 11, 0.42);
+      --card-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.85);
+    }
+
+    [data-theme="editorial-light"] {
+      --bg-base: #f4f1ea;
+      --bg-radial: radial-gradient(circle at 22% 28%, #ebe4d5 0%, #f4f1ea 55%, #eae5d9 100%);
+      --grid-line: rgba(15, 23, 42, 0.055);
+      --surface-1: rgba(255, 253, 249, 0.95);
+      --surface-2: rgba(246, 242, 234, 0.96);
+      --surface-pill: rgba(220, 38, 38, 0.09);
+      --border-subtle: rgba(15, 23, 42, 0.13);
+      --border-strong: rgba(220, 38, 38, 0.65);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-primary: #dc2626;
+      --accent-secondary: #991b1b;
+      --accent-glow: rgba(220, 38, 38, 0.12);
+      --torii-fill: rgba(28, 25, 23, 0.12);
+      --torii-stroke: rgba(220, 38, 38, 0.25);
+      --card-shadow: 0 20px 42px -14px rgba(15, 23, 42, 0.16);
     }
 
     * {
@@ -31,676 +80,1659 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      background-image: var(--bg-radial);
+      color: var(--text-primary);
       min-height: 100vh;
-      line-height: 1.6;
       overflow-x: hidden;
-      display: flex;
-      flex-direction: column;
+      transition: background-color 0.35s ease, color 0.35s ease;
     }
 
-    /* Itachi Tsukuyomi Crimson Sky & Glow */
-    .bg-glow {
+    /* ========================================================================
+       2. BACKGROUND LAYER: CANVAS + MOONLIT TORII GATE & ITACHI SILHOUETTE
+       ======================================================================== */
+    .stage-backdrop {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background:
-        radial-gradient(circle at 50% 22%, rgba(185, 28, 28, 0.32) 0%, rgba(127, 29, 29, 0.14) 32%, transparent 65%),
-        radial-gradient(circle at 15% 85%, rgba(153, 27, 27, 0.22), transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(212, 175, 55, 0.1), transparent 45%);
-      animation: pulseSky 8s ease-in-out infinite alternate;
+      overflow: hidden;
+      contain: strict;
     }
 
-    @keyframes pulseSky {
-      0% { opacity: 0.85; }
-      100% { opacity: 1; }
+    .architectural-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 52px 52px;
     }
 
-    /* Giant Rotating Itachi Mangekyo Sharingan in Background */
-    .sharingan-bg {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      width: min(540px, 92vw);
-      height: min(540px, 92vw);
-      transform: translate(-50%, -50%);
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.2;
-      filter: drop-shadow(0 0 45px rgba(220, 38, 38, 0.75));
-      animation: spinSharingan 26s linear infinite;
-    }
-
-    @keyframes spinSharingan {
-      from { transform: translate(-50%, -50%) rotate(0deg); }
-      to { transform: translate(-50%, -50%) rotate(360deg); }
-    }
-
-    /* Flying Crows & Crimson Embers Canvas */
-    #itachiCanvas {
+    #vortexCanvas {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100%;
       z-index: 1;
       pointer-events: none;
     }
 
-    /* Top Royal Header */
-    .top-bar {
-      position: relative;
-      z-index: 3;
-      width: 100%;
-      padding: 1rem 1.25rem;
-      text-align: center;
-      border-bottom: 1px solid rgba(220, 38, 38, 0.25);
-      background: rgba(8, 5, 10, 0.72);
-      backdrop-filter: blur(10px);
+    .torii-itachi-layer {
+      position: absolute;
+      left: 3%;
+      bottom: 0;
+      width: clamp(270px, 34vw, 460px);
+      height: clamp(360px, 66vh, 620px);
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      gap: 0.55rem;
-      font-family: 'Cinzel', serif;
-      font-size: 0.9rem;
-      letter-spacing: 0.16em;
-      color: var(--gold-light);
+      will-change: transform;
+      opacity: 0.92;
     }
 
-    .crown-icon {
-      width: 18px;
-      height: 18px;
-      fill: var(--gold);
-      filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.6));
-    }
-
-    /* Main Content */
-    .container {
-      position: relative;
-      z-index: 3;
+    .torii-svg {
       width: 100%;
-      max-width: 560px;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .sharingan-dot {
+      fill: #ff2a2a;
+      animation: eyeGlowPulse 1.9s ease-in-out infinite alternate;
+    }
+
+    @keyframes eyeGlowPulse {
+      0% { opacity: 0.68; }
+      100% { opacity: 1; }
+    }
+
+    .cloak-breeze {
+      transform-origin: 220px 150px;
+      animation: cloakDrift 4.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes cloakDrift {
+      0% { transform: skewX(0deg); }
+      100% { transform: skewX(-2deg); }
+    }
+
+    .genjutsu-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at 30% 35%, rgba(255, 255, 255, 0.9) 0%, rgba(239, 68, 68, 0.65) 45%, rgba(0, 0, 0, 0.9) 100%);
+      transition: opacity 0.25s ease-out;
+      will-change: opacity;
+    }
+
+    .genjutsu-flash.active {
+      opacity: 0.55;
+    }
+
+    /* ========================================================================
+       3. MAIN SHELL & TOP HEADER BAR
+       ======================================================================== */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 2.75rem 1.25rem 3rem;
-      text-align: center;
-      flex: 1;
+      padding: 20px 20px 44px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      gap: 24px;
     }
 
-    /* Ornate Profile Picture Frame */
-    .profile-frame {
-      position: relative;
-      width: 176px;
-      height: 176px;
-      margin: 0 auto 1.6rem;
+    .top-header {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
     }
 
-    .ring-outer {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 1.5px solid rgba(220, 38, 38, 0.65);
-      box-shadow: 0 0 38px rgba(220, 38, 38, 0.4), inset 0 0 20px rgba(212, 175, 55, 0.2);
-      animation: spinSlow 24s linear infinite;
+    .brand-lockup {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: 0.04em;
     }
 
-    .ring-outer::before,
-    .ring-outer::after {
-      content: "✦";
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      color: var(--gold-bright);
-      font-size: 0.85rem;
-      text-shadow: 0 0 10px var(--crimson);
+    .brand-divider {
+      color: var(--accent-primary);
+      font-family: 'JetBrains Mono', monospace;
     }
 
-    .ring-outer::before { top: -10px; }
-    .ring-outer::after { bottom: -10px; }
-
-    .ring-inner {
-      position: absolute;
-      inset: 9px;
-      border-radius: 50%;
-      padding: 3.5px;
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold), #b91c1c, var(--gold-light));
-      box-shadow: 0 0 30px rgba(212, 175, 55, 0.35);
+    .brand-handle-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+      background: var(--surface-pill);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
-    @keyframes spinSlow {
+    .brand-handle-link:hover {
+      border-color: var(--accent-primary);
+      transform: translate3d(0, -1px, 0);
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ist-clock {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      padding: 7px 11px;
+      border-radius: 999px;
+    }
+
+    .ctrl-btn {
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      padding: 7px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .ctrl-btn:hover {
+      transform: translate3d(0, -1px, 0);
+      border-color: var(--accent-primary);
+    }
+
+    .ctrl-btn.theme-cycle-btn {
+      background: var(--surface-pill);
+      border-color: var(--accent-primary);
+    }
+
+    .ctrl-btn.primary-cta {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .ctrl-btn.active-state {
+      border-color: #10b981;
+      color: #10b981;
+    }
+
+    .spin-icon {
+      width: 14px;
+      height: 14px;
+      animation: spin360 9s linear infinite;
+    }
+
+    @keyframes spin360 {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
 
-    .avatar {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      overflow: hidden;
-      background: radial-gradient(circle at 30% 30%, #24141c, #0c060a);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Cinzel', serif;
-      font-size: 2.5rem;
-      font-weight: 700;
-      color: var(--gold-light);
+    /* ========================================================================
+       4. MAIN HERO SPLIT STAGE (2-COLUMN DESKTOP, STACKED MOBILE)
+       ======================================================================== */
+    .split-stage {
+      display: grid;
+      grid-template-columns: minmax(330px, 390px) 1fr;
+      gap: 28px;
+      align-items: start;
     }
 
-    .avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 65%;
-      display: block;
-    }
-
-    /* Official Badge */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-family: 'Cinzel', serif;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      background: rgba(185, 28, 28, 0.16);
-      border: 1px solid rgba(220, 38, 38, 0.45);
-      padding: 0.35rem 1.05rem;
-      border-radius: 999px;
-      margin: 0 auto 1rem;
-      backdrop-filter: blur(6px);
-    }
-
-    .badge span {
-      color: #f87171;
-    }
-
-    /* Name & Handle */
-    h1 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.75rem, 6vw, 2.5rem);
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      background: linear-gradient(180deg, #fff9e6 0%, #ebd082 55%, #b88b22 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 4px 20px rgba(220, 38, 38, 0.3));
-      margin-bottom: 0.25rem;
-    }
-
-    .handle {
-      color: var(--muted);
-      font-size: 0.96rem;
-      letter-spacing: 0.05em;
-      margin-bottom: 1.15rem;
-    }
-
-    /* Ornate Divider */
-    .divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.75rem;
-      margin: 0 auto 1.25rem;
-      max-width: 240px;
-    }
-
-    .divider .line {
-      height: 1px;
-      flex: 1;
-      background: linear-gradient(90deg, transparent, var(--crimson), var(--gold), transparent);
-    }
-
-    .divider .diamond {
-      width: 8px;
-      height: 8px;
-      background: #ef4444;
-      transform: rotate(45deg);
-      box-shadow: 0 0 12px rgba(239, 68, 68, 0.9);
-    }
-
-    .bio {
-      color: #e2d9d0;
-      max-width: 440px;
-      margin: 0 auto 1.85rem;
-      font-size: 0.96rem;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
-    }
-
-    /* Action Buttons */
-    .actions {
-      display: flex;
-      justify-content: center;
-      gap: 0.85rem;
-      flex-wrap: wrap;
-      margin-bottom: 2.4rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.82rem 1.45rem;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 55%, #b5881e 100%);
-      color: #141008;
-      box-shadow: 0 0 24px rgba(212, 175, 55, 0.4);
-    }
-
-    .btn-gold:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 34px rgba(243, 214, 137, 0.62);
-    }
-
-    .btn-outline {
-      background: rgba(16, 10, 18, 0.72);
-      color: var(--gold-light);
-      border: 1px solid rgba(220, 38, 38, 0.45);
-      backdrop-filter: blur(8px);
-    }
-
-    .btn-outline:hover {
-      background: rgba(220, 38, 38, 0.16);
-      border-color: var(--border-gold-strong);
-      transform: translateY(-2px);
-    }
-
-    /* Connect Section */
-    .connect-heading {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 1rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .connect-heading span {
-      height: 1px;
-      flex: 1;
-      max-width: 110px;
-      background: linear-gradient(90deg, transparent, rgba(220, 38, 38, 0.65), transparent);
-    }
-
-    .connect-heading h2 {
-      font-family: 'Cinzel', serif;
-      font-size: 0.9rem;
-      letter-spacing: 0.22em;
-      color: var(--gold-light);
-      font-weight: 600;
-    }
-
-    .links {
+    /* LEFT COLUMN: 3D FLOATING HOLOGRAPHIC SHINOBI IDENTITY PASS */
+    .pass-column {
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
+      align-items: center;
+      perspective: 1300px;
+      position: sticky;
+      top: 20px;
     }
 
-    .link-card {
+    .id-card-tilt-wrap {
+      width: 100%;
+      max-width: 390px;
+      height: 560px;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .id-card-flip-inner {
       position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+    }
+
+    .id-card-tilt-wrap.flipped .id-card-flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .id-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transition: border-color 0.25s ease;
+    }
+
+    .id-face:hover {
+      border-color: var(--border-strong);
+    }
+
+    .id-face-back {
+      transform: rotateY(180deg);
+    }
+
+    .holo-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(
+          115deg,
+          transparent 20%,
+          rgba(239, 68, 68, 0.12) 38%,
+          rgba(245, 158, 11, 0.11) 48%,
+          rgba(56, 189, 248, 0.12) 58%,
+          transparent 76%
+        ),
+        radial-gradient(
+          300px circle at var(--px, 50%) var(--py, 50%),
+          var(--accent-glow),
+          transparent 68%
+        );
+      opacity: 0.85;
+    }
+
+    .pass-top-bar {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--surface);
-      border: 1px solid rgba(212, 175, 55, 0.28);
-      padding: 1rem 1.3rem;
-      border-radius: 14px;
-      text-decoration: none;
-      color: var(--text);
-      backdrop-filter: blur(12px);
-      overflow: hidden;
-      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.71rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
     }
 
-    .link-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 15%;
-      right: 15%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--crimson), var(--gold-bright), transparent);
-      opacity: 0.7;
-    }
-
-    .link-card:hover {
-      transform: translateY(-2px);
-      background: var(--surface-hover);
-      border-color: rgba(239, 68, 68, 0.65);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 22px rgba(220, 38, 38, 0.24);
-    }
-
-    .link-left {
+    .chip-row {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
-      gap: 1rem;
-      text-align: left;
+      justify-content: space-between;
+      margin: 14px 0 10px;
     }
 
-    .emblem {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      border: 1px solid rgba(220, 38, 38, 0.5);
-      background: radial-gradient(circle, rgba(220, 38, 38, 0.22), rgba(212, 175, 55, 0.05));
+    .shinobi-chip {
+      width: 48px;
+      height: 36px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 45%, #aa7c11 100%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Cinzel', serif;
-      font-weight: 700;
-      font-size: 0.88rem;
-      color: var(--gold-bright);
-      box-shadow: inset 0 0 12px rgba(220, 38, 38, 0.2);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.6);
     }
 
-    .link-title {
-      font-weight: 600;
-      font-size: 1rem;
-      display: block;
+    .pass-serial {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-muted);
     }
 
-    .link-sub {
-      font-size: 0.83rem;
-      color: var(--muted);
+    .portrait-zone {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin: 4px 0 10px;
     }
 
-    .arrow {
-      color: var(--gold-light);
-      font-size: 1.2rem;
+    .portrait-frame {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      border-radius: 28px;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      cursor: pointer;
       transition: transform 0.2s ease;
     }
 
-    .link-card:hover .arrow {
-      transform: translateX(4px);
+    .portrait-frame:hover {
+      transform: scale(1.03);
     }
 
-    /* Footer */
-    footer {
+    .portrait-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 25px;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 2.35rem;
+      color: var(--text-primary);
+    }
+
+    .portrait-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .portrait-hint {
+      margin-top: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.67rem;
+      color: var(--text-muted);
+    }
+
+    .pass-identity-block {
       position: relative;
-      z-index: 3;
+      z-index: 1;
       text-align: center;
-      padding: 1.25rem 1rem;
-      border-top: 1px solid rgba(220, 38, 38, 0.2);
-      background: rgba(8, 5, 10, 0.72);
-      font-size: 0.76rem;
-      letter-spacing: 0.12em;
-      color: var(--muted);
     }
 
-    /* Copy Toast */
+    .pass-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.48rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+    }
+
+    .pass-handle {
+      display: inline-block;
+      margin-top: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+    }
+
+    .pass-footer {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .active-india-badge {
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.13);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #10b981;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      animation: dotPulse 1.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes dotPulse {
+      0% { opacity: 0.45; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .flip-pass-btn {
+      width: 100%;
+      cursor: pointer;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+
+    .flip-pass-btn:hover {
+      transform: translate3d(0, -2px, 0);
+      opacity: 0.94;
+    }
+
+    /* Back of ID Card Elements */
+    .back-header-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mangekyou-rotating-svg {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      animation: spin360 14s linear infinite;
+    }
+
+    .back-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .back-subtitle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--accent-primary);
+      letter-spacing: 0.06em;
+      margin-top: 2px;
+    }
+
+    .quote-panel {
+      position: relative;
+      z-index: 1;
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent-primary);
+      border-radius: 13px;
+      padding: 11px 13px;
+      margin: 10px 0;
+    }
+
+    .quote-text {
+      font-size: 0.8rem;
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      min-height: 54px;
+      transition: opacity 0.2s ease;
+    }
+
+    .quote-next-btn {
+      margin-top: 7px;
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+      background: var(--surface-pill);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 10px;
+      border-radius: 8px;
+      transition: border-color 0.2s ease;
+    }
+
+    .quote-next-btn:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .focus-tags-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .focus-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .qr-badge-box {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 10px;
+    }
+
+    .qr-svg-wrap {
+      width: 58px;
+      height: 58px;
+      background: #ffffff;
+      padding: 4px;
+      border-radius: 9px;
+      border: 2px solid var(--accent-primary);
+      flex-shrink: 0;
+    }
+
+    .qr-meta-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .qr-meta-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    /* RIGHT COLUMN: KINETIC EDITORIAL IDENTITY & SPOTLIGHT SOCIAL HUB */
+    .editorial-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .editorial-hero-box {
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 26px 28px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .eyebrow-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      margin-bottom: 8px;
+    }
+
+    .display-headline {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.05rem, 4.1vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      margin-bottom: 12px;
+    }
+
+    .hero-bio {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 14px;
+      max-width: 640px;
+    }
+
+    .typewriter-subtitle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86rem;
+      color: var(--accent-primary);
+      min-height: 1.45em;
+      margin-bottom: 16px;
+    }
+
+    .type-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background: var(--accent-primary);
+      vertical-align: middle;
+      margin-left: 3px;
+      animation: blinkCursor 0.85s infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* FOCUS & INTERESTS GRID */
+    .focus-hub,
+    .channels-hub,
+    .dossier-panel {
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 22px 24px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+    }
+
+    .focus-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .focus-card:hover {
+      transform: translate3d(0, -2px, 0);
+      border-color: var(--border-strong);
+    }
+
+    .focus-card-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--accent-primary);
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .focus-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .focus-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Prominent CHANNELS & SOCIALS Spotlight Hub */
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+    }
+
+    .channel-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px;
+      border-radius: 18px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      text-decoration: none;
+      color: var(--text-primary);
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+      will-change: transform;
+    }
+
+    .channel-card:hover {
+      transform: translate3d(0, -3px, 0);
+    }
+
+    .channel-card.insta:hover { border-color: #ec4899; }
+    .channel-card.yt:hover { border-color: #ef4444; }
+    .channel-card.gh:hover { border-color: #38bdf8; }
+    .channel-card.xcom:hover { border-color: #e2e8f0; }
+    .channel-card.tg:hover { border-color: #229ed9; }
+    .channel-card.bn:hover { border-color: #f43f5e; }
+
+    .hover-sweep {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.14) 50%, transparent 80%);
+      transform: translate3d(-170%, 0, 0);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .channel-card:hover .hover-sweep {
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translate3d(260%, 0, 0);
+    }
+
+    .channel-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .platform-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .insta-grad { background: linear-gradient(135deg, #f59e0b 0%, #ec4899 52%, #dc2626 100%); }
+    .yt-grad { background: linear-gradient(135deg, #ef4444 0%, #991b1b 100%); }
+    .gh-grad { background: linear-gradient(135deg, #0284c7 0%, #4338ca 100%); }
+    .x-grad { background: linear-gradient(135deg, #334155 0%, #0f172a 100%); }
+    .tg-grad { background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%); }
+    .bn-grad { background: linear-gradient(135deg, #e11d48 0%, #7f1d1d 100%); }
+
+    .ext-arrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .channel-card:hover .ext-arrow {
+      transform: translate3d(2px, -2px, 0);
+      color: var(--text-primary);
+    }
+
+    .channel-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .channel-handle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.71rem;
+      color: var(--accent-primary);
+      margin-top: 2px;
+    }
+
+    .channel-desc {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-top: 6px;
+    }
+
+    /* DOSSIER TELEMETRY */
+    .dossier-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stat-tile {
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 13px 15px;
+    }
+
+    .stat-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.67rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 4px;
+    }
+
+    .action-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .action-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .action-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .site-footer {
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      padding-top: 4px;
+    }
+
+    /* Toast Notification */
     .toast {
       position: fixed;
       bottom: 24px;
       left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #141008;
-      padding: 0.65rem 1.35rem;
+      z-index: 99;
+      transform: translate3d(-50%, 80px, 0);
+      background: var(--accent-primary);
+      color: #ffffff;
+      padding: 10px 18px;
       border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
       font-weight: 600;
-      font-size: 0.86rem;
+      font-size: 0.78rem;
       opacity: 0;
-      z-index: 10;
-      transition: all 0.25s ease;
+      transition: transform 0.25s ease, opacity 0.25s ease;
       pointer-events: none;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      box-shadow: var(--card-shadow);
     }
 
     .toast.show {
-      transform: translateX(-50%) translateY(0);
+      transform: translate3d(-50%, 0, 0);
       opacity: 1;
+    }
+
+    /* ========================================================================
+       5. RESPONSIVE BREAKPOINTS
+       ======================================================================== */
+    @media (max-width: 960px) {
+      .split-stage {
+        grid-template-columns: 1fr;
+      }
+
+      .pass-column {
+        position: static;
+        order: 1;
+      }
+
+      .editorial-column {
+        order: 2;
+      }
+
+      .torii-itachi-layer {
+        left: auto;
+        right: -4%;
+        opacity: 0.55;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .channels-grid,
+      .focus-grid,
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+
+      .editorial-hero-box,
+      .focus-hub,
+      .channels-hub,
+      .dossier-panel {
+        padding: 18px;
+      }
+
+      .id-card-tilt-wrap {
+        height: 540px;
+      }
     }
   </style>
 </head>
 <body>
-  <!-- Tsukuyomi Crimson Glow -->
-  <div class="bg-glow"></div>
+  <!-- BACKGROUND LAYER -->
+  <div class="stage-backdrop" aria-hidden="true">
+    <div class="architectural-grid"></div>
+    <div class="torii-itachi-layer">
+      <svg class="torii-svg" viewBox="0 0 440 580" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 196 Q220 174 416 196 L402 222 Q220 206 38 222 Z" fill="var(--torii-fill)" stroke="var(--torii-stroke)" stroke-width="2" />
+        <rect x="64" y="256" width="312" height="22" rx="4" fill="var(--torii-fill)" stroke="var(--torii-stroke)" stroke-width="1.8" />
+        <rect x="204" y="212" width="32" height="50" rx="3" fill="var(--torii-fill)" stroke="var(--torii-stroke)" stroke-width="1.6" />
+        <path d="M108 218 L138 218 L128 580 L94 580 Z" fill="var(--torii-fill)" stroke="var(--torii-stroke)" stroke-width="1.8" />
+        <path d="M302 218 L332 218 L346 580 L312 580 Z" fill="var(--torii-fill)" stroke="var(--torii-stroke)" stroke-width="1.8" />
 
-  <!-- Rotating Itachi Mangekyo Sharingan SVG -->
-  <svg class="sharingan-bg" viewBox="0 0 200 200" aria-hidden="true">
-    <defs>
-      <radialGradient id="eyeGrad" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#ef4444" />
-        <stop offset="68%" stop-color="#991b1b" />
-        <stop offset="100%" stop-color="#450a0a" />
-      </radialGradient>
-    </defs>
-    <!-- Outer Iris -->
-    <circle cx="100" cy="100" r="94" fill="url(#eyeGrad)" stroke="#180507" stroke-width="6" />
-    <!-- Itachi's 3-blade Mangekyo Pinwheel -->
-    <g fill="#080305">
-      <path d="M100,100 C106,52 136,24 168,36 C136,46 124,72 114,100 Z" />
-      <path d="M100,100 C106,52 136,24 168,36 C136,46 124,72 114,100 Z" transform="rotate(120 100 100)" />
-      <path d="M100,100 C106,52 136,24 168,36 C136,46 124,72 114,100 Z" transform="rotate(240 100 100)" />
-      <circle cx="100" cy="100" r="22" />
-    </g>
-    <!-- Center Red Pupil -->
-    <circle cx="100" cy="100" r="8" fill="#dc2626" />
-  </svg>
+        <g class="cloak-breeze">
+          <path d="M220 96 C236 96 248 110 250 132 L274 188 L254 194 L240 172 L222 192 L198 190 L176 195 L188 134 C192 110 204 96 220 96 Z" fill="var(--torii-fill)" stroke="var(--torii-stroke)" stroke-width="1.6" />
+          <path d="M201 114 L220 124 L239 114 L236 100 L204 100 Z" fill="var(--torii-fill)" stroke="var(--torii-stroke)" stroke-width="1.2" />
+          <circle cx="220" cy="84" r="16" fill="var(--torii-fill)" stroke="var(--torii-stroke)" stroke-width="1.4" />
+          <path d="M204 82 L192 94 L204 92 Z" fill="var(--torii-fill)" />
+          <path d="M236 82 L248 94 L236 92 Z" fill="var(--torii-fill)" />
+          <circle class="sharingan-dot" cx="214" cy="84" r="2.2" />
+          <circle class="sharingan-dot" cx="226" cy="84" r="2.2" />
+        </g>
+      </svg>
+    </div>
+  </div>
 
-  <!-- Animated Flying Crows & Embers -->
-  <canvas id="itachiCanvas"></canvas>
+  <!-- FULL-VIEWPORT CANVAS: MOON, CROW VORTEX, EMBERS -->
+  <canvas id="vortexCanvas" aria-hidden="true"></canvas>
 
-  <header class="top-bar">
-    <svg class="crown-icon" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M3 18h18v2H3v-2zm0-2L1.5 7.5 7 11l5-7 5 7 5.5-3.5L21 16H3z"/>
-    </svg>
-    <span>AAKASH SINGH RAJPUT</span>
-  </header>
+  <!-- GENJUTSU FLASH PULSE OVERLAY -->
+  <div id="genjutsuFlash" class="genjutsu-flash" aria-hidden="true"></div>
 
-  <main class="container">
-    <div class="profile-frame">
-      <div class="ring-outer"></div>
-      <div class="ring-inner">
-        <div class="avatar" id="avatarBox">
-          <!-- Upload your picture to GitHub and name it photo.jpg -->
-          <img
-            src="photo.jpg"
-            alt="Aakash Singh Rajput"
-            onerror="this.remove(); document.getElementById('avatarBox').textContent='AR';"
-          />
-        </div>
+  <!-- MAIN APPLICATION SHELL -->
+  <div class="app-shell">
+    <!-- TOP HEADER BAR -->
+    <header class="top-header">
+      <div class="brand-lockup">
+        <span>AAKASH SINGH RAJPUT</span>
+        <span class="brand-divider">//</span>
+        <a class="brand-handle-link" href="https://t.me/therajputaakash" target="_blank" rel="noopener noreferrer">@therajputaakash</a>
       </div>
-    </div>
 
-    <div class="badge"><span>✦</span> Official Profile</div>
-    <h1>Aakash Singh Rajput</h1>
-    <div class="handle">@therajputaakash</div>
+      <div class="header-controls">
+        <div id="istClock" class="ist-clock" aria-live="polite">IST --:--:--</div>
+        <button id="themeCycleBtn" class="ctrl-btn theme-cycle-btn" type="button" title="Switch Atmosphere Theme">
+          <svg class="spin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+            <path d="M12 3 C14 7 14 9 12 12 C16 11 18 12 20.5 15" />
+            <path d="M20.5 15 C16.5 15.5 14.5 14.5 12 12 C11 16 9.5 18 6.5 19.5" />
+            <path d="M3.5 15 C6.5 12 8.5 11.5 12 12 C9.5 9 9 7 12 3" />
+          </svg>
+          <span id="themeLabel">TSUKUYOMI</span>
+        </button>
+        <button id="vortexToggleBtn" class="ctrl-btn active-state" type="button" title="Toggle Crow Vortex">
+          <span>VORTEX: ON</span>
+        </button>
+        <button id="genjutsuBtn" class="ctrl-btn" type="button" title="Trigger Genjutsu Flash">
+          <span>GENJUTSU</span>
+        </button>
+      </div>
+    </header>
 
-    <div class="divider">
-      <span class="line"></span>
-      <span class="diamond"></span>
-      <span class="line"></span>
-    </div>
+    <!-- MAIN HERO SPLIT STAGE -->
+    <main class="split-stage">
+      <!-- LEFT COLUMN: 3D FLOATING HOLOGRAPHIC SHINOBI IDENTITY PASS -->
+      <section class="pass-column" aria-label="Shinobi Identity Pass">
+        <div id="idCardWrap" class="id-card-tilt-wrap">
+          <div class="id-card-flip-inner">
+            <!-- FRONT FACE -->
+            <article class="id-face id-face-front">
+              <div class="holo-sheen"></div>
 
-    <p class="bio">
-      Driven by discipline, strategy, and continuous growth. Follow my journey and updates.
-    </p>
+              <div>
+                <div class="pass-top-bar">
+                  <span>SHINOBI IDENTITY PASS</span>
+                  <span>PATNA // IND</span>
+                </div>
 
-    <div class="actions">
-      <a href="https://instagram.com/therajputaakash" target="_blank" rel="noopener" class="btn btn-gold">
-        Follow on Instagram
-      </a>
-      <button class="btn btn-outline" id="shareBtn">Copy Profile Link</button>
-    </div>
+                <div class="chip-row">
+                  <div class="shinobi-chip" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <circle cx="12" cy="12" r="8.5" stroke="#5c3d04" stroke-width="1.4" />
+                      <circle cx="12" cy="12" r="2.2" fill="#5c3d04" />
+                      <circle cx="12" cy="6.2" r="1.4" fill="#5c3d04" />
+                      <circle cx="7" cy="15" r="1.4" fill="#5c3d04" />
+                      <circle cx="17" cy="15" r="1.4" fill="#5c3d04" />
+                    </svg>
+                  </div>
+                  <div class="pass-serial">SERIAL // AR-009-PAT</div>
+                </div>
+              </div>
 
-    <div class="connect-heading">
-      <span></span>
-      <h2>CONNECT</h2>
-      <span></span>
-    </div>
+              <div class="portrait-zone">
+                <label class="portrait-frame" for="portraitUpload" title="Click to upload custom portrait">
+                  <div id="portraitInner" class="portrait-inner">AR</div>
+                </label>
+                <input id="portraitUpload" type="file" accept="image/*" hidden />
+                <div class="portrait-hint">CLICK EMBLEM TO UPLOAD PORTRAIT</div>
+              </div>
 
-    <section class="links">
-      <a class="link-card" href="https://instagram.com/therajputaakash" target="_blank" rel="noopener">
-        <div class="link-left">
-          <div class="emblem">IG</div>
-          <div>
-            <span class="link-title">Instagram</span>
-            <span class="link-sub">@therajputaakash</span>
+              <div class="pass-identity-block">
+                <h2 class="pass-name">Aakash Singh Rajput</h2>
+                <div class="pass-handle">@therajputaakash</div>
+              </div>
+
+              <div class="pass-footer">
+                <div class="active-india-badge">
+                  <span class="live-dot"></span>
+                  <span>PATNA, BIHAR &bull; INDIA</span>
+                </div>
+                <button id="flipToBackBtn" class="flip-pass-btn" type="button">
+                  <span>FLIP IDENTITY PASS</span>
+                  <span>&#8635;</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- BACK FACE -->
+            <article class="id-face id-face-back">
+              <div class="holo-sheen"></div>
+
+              <div>
+                <div class="back-header-row">
+                  <svg class="mangekyou-rotating-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="32" cy="32" r="29" fill="#991b1b" stroke="var(--accent-primary)" stroke-width="2.5" />
+                    <path d="M32 7 C40 17 40 26 32 32 C24 26 24 17 32 7 Z" fill="#09090b" />
+                    <path d="M53.6 44.5 C41 46.5 33.5 42 32 32 C41 28 49 32.5 53.6 44.5 Z" fill="#09090b" />
+                    <path d="M10.4 44.5 C15 32.5 23 28 32 32 C30.5 42 23 46.5 10.4 44.5 Z" fill="#09090b" />
+                    <circle cx="32" cy="32" r="5" fill="#ef4444" stroke="#09090b" stroke-width="2" />
+                  </svg>
+                  <div>
+                    <div class="back-title">MANGEKYOU DOSSIER</div>
+                    <div class="back-subtitle">TECH &bull; NETWORKING &bull; MINDSET</div>
+                  </div>
+                </div>
+
+                <div class="quote-panel">
+                  <p id="quoteText" class="quote-text">"People live their lives bound by what they accept as correct and true. That is how they define reality."</p>
+                  <button id="quoteNextBtn" class="quote-next-btn" type="button">NEXT QUOTE &rarr;</button>
+                </div>
+
+                <div class="focus-tags-row">
+                  <span class="focus-chip">NETWORKING</span>
+                  <span class="focus-chip">TUNNELING</span>
+                  <span class="focus-chip">OFFLINE AI</span>
+                  <span class="focus-chip">3D WEB UI</span>
+                  <span class="focus-chip">MEDITATION</span>
+                  <span class="focus-chip">FITNESS</span>
+                </div>
+
+                <div class="qr-badge-box">
+                  <div class="qr-svg-wrap" aria-hidden="true">
+                    <svg viewBox="0 0 29 29" width="100%" height="100%" shape-rendering="crispEdges">
+                      <rect width="29" height="29" fill="#ffffff"/>
+                      <path d="M2,2h7v7h-7zM3,3v5h5v-5zM4,4h3v3h-3zM20,2h7v7h-7zM21,3v5h5v-5zM22,4h3v3h-3zM2,20h7v7h-7zM3,21v5h5v-5zM4,22h3v3h-3zM11,2h2v2h-2zM15,2h3v2h-3zM12,5h3v3h-3zM17,6h2v3h-2zM2,11h3v2h-3zM7,11h4v2h-4zM13,11h3v3h-3zM18,11h3v2h-3zM23,11h4v2h-4zM3,15h2v3h-2zM8,14h3v4h-3zM14,16h4v2h-4zM20,15h2v4h-2zM24,15h3v3h-3zM11,20h2v3h-2zM15,20h4v2h-4zM21,21h3v3h-3zM12,25h3v2h-3zM17,24h2v3h-2zM25,24h2v3h-2z" fill="#0f172a"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="qr-meta-title">DIRECT PORTAL</div>
+                    <div class="qr-meta-sub">@therajputaakash &bull; Patna, Bihar &bull; Blood Network</div>
+                  </div>
+                </div>
+              </div>
+
+              <button id="flipToFrontBtn" class="flip-pass-btn" type="button">
+                <span>&larr;</span>
+                <span>RETURN TO FRONT</span>
+              </button>
+            </article>
           </div>
         </div>
-        <span class="arrow">→</span>
-      </a>
+      </section>
 
-      <a class="link-card" href="https://youtube.com/@therajputaakash" target="_blank" rel="noopener">
-        <div class="link-left">
-          <div class="emblem">YT</div>
-          <div>
-            <span class="link-title">YouTube</span>
-            <span class="link-sub">@therajputaakash</span>
+      <!-- RIGHT COLUMN: EDITORIAL IDENTITY, FOCUS AREAS & SPOTLIGHT SOCIAL HUB -->
+      <section class="editorial-column">
+        <div class="editorial-hero-box">
+          <div class="eyebrow-tag">SHINOBI IDENTITY STAGE // PATNA, BIHAR</div>
+          <h1 class="display-headline">Aakash Singh Rajput</h1>
+          <p class="hero-bio">
+            Driven by discipline, strategy, and continuous growth. Exploring networking tech, custom tunneling setups, local AI experiments, digital projects, and personal mastery.
+          </p>
+          <div class="typewriter-subtitle">
+            <span id="typewriterText"></span><span class="type-cursor" aria-hidden="true"></span>
+          </div>
+          <div class="hero-actions">
+            <a class="ctrl-btn primary-cta" href="https://t.me/therajputaakash" target="_blank" rel="noopener noreferrer">
+              <span>MESSAGE ON TELEGRAM</span>
+              <span>&#8599;</span>
+            </a>
+            <button id="shareBtn" class="ctrl-btn" type="button">COPY PROFILE LINK</button>
+            <button id="copyHandleBtn" class="ctrl-btn" type="button">COPY @HANDLE</button>
           </div>
         </div>
-        <span class="arrow">→</span>
-      </a>
-    </section>
-  </main>
 
-  <footer>
-    © <span id="year"></span> AAKASH SINGH RAJPUT · ALL RIGHTS RESERVED
-  </footer>
+        <!-- FOCUS & INTERESTS -->
+        <div class="focus-hub">
+          <div class="section-header-row">
+            <span>FOCUS &amp; INTERESTS</span>
+            <span>03 CORE PILLARS</span>
+          </div>
+          <div class="focus-grid">
+            <div class="focus-card">
+              <div class="focus-card-kicker">01 // INFRASTRUCTURE</div>
+              <h3>Tech &amp; Networking</h3>
+              <p>Building custom proxy configurations, tunneling setups, Tailscale workflows, and managing community tech channels.</p>
+            </div>
+            <div class="focus-card">
+              <div class="focus-card-kicker">02 // DIGITAL LAB</div>
+              <h3>AI &amp; Web Projects</h3>
+              <p>Experimenting with offline AI setups, open-source repositories, and crafting interactive 3D web interfaces.</p>
+            </div>
+            <div class="focus-card">
+              <div class="focus-card-kicker">03 // PERSONAL MASTERY</div>
+              <h3>Discipline &amp; Mindset</h3>
+              <p>Consistent meditation, fitness &amp; sports spirit, stoic philosophy, and strategic long-term thinking.</p>
+            </div>
+          </div>
+        </div>
 
-  <div class="toast" id="toast">Profile link copied</div>
+        <!-- CONNECT & CHANNELS -->
+        <div class="channels-hub">
+          <div class="section-header-row">
+            <span>CONNECT &amp; CHANNELS</span>
+            <span>06 ACTIVE PORTALS</span>
+          </div>
+
+          <div class="channels-grid">
+            <!-- Instagram -->
+            <a class="channel-card insta" href="https://instagram.com/therajputaakash" target="_blank" rel="noopener noreferrer">
+              <div class="hover-sweep"></div>
+              <div class="channel-top">
+                <div class="platform-icon-box insta-grad">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </div>
+                <span class="ext-arrow">&#8599;</span>
+              </div>
+              <div>
+                <div class="channel-name">Instagram</div>
+                <div class="channel-handle">@therajputaakash</div>
+                <p class="channel-desc">Visual drops, reels, and daily dispatches.</p>
+              </div>
+            </a>
+
+            <!-- YouTube -->
+            <a class="channel-card yt" href="https://youtube.com/@therajputaakash" target="_blank" rel="noopener noreferrer">
+              <div class="hover-sweep"></div>
+              <div class="channel-top">
+                <div class="platform-icon-box yt-grad">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+                    <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor"></polygon>
+                  </svg>
+                </div>
+                <span class="ext-arrow">&#8599;</span>
+              </div>
+              <div>
+                <div class="channel-name">YouTube</div>
+                <div class="channel-handle">@therajputaakash</div>
+                <p class="channel-desc">Tech setups, builds, and visual edits.</p>
+              </div>
+            </a>
+
+            <!-- GitHub -->
+            <a class="channel-card gh" href="https://github.com/therajputaakash" target="_blank" rel="noopener noreferrer">
+              <div class="hover-sweep"></div>
+              <div class="channel-top">
+                <div class="platform-icon-box gh-grad">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                </div>
+                <span class="ext-arrow">&#8599;</span>
+              </div>
+              <div>
+                <div class="channel-name">GitHub</div>
+                <div class="channel-handle">@therajputaakash</div>
+                <p class="channel-desc">Code experiments, workflows, and web UI.</p>
+              </div>
+            </a>
+
+            <!-- X (Twitter) -->
+            <a class="channel-card xcom" href="https://x.com/therajputaakash" target="_blank" rel="noopener noreferrer">
+              <div class="hover-sweep"></div>
+              <div class="channel-top">
+                <div class="platform-icon-box x-grad">X</div>
+                <span class="ext-arrow">&#8599;</span>
+              </div>
+              <div>
+                <div class="channel-name">X (Twitter)</div>
+                <div class="channel-handle">@therajputaakash</div>
+                <p class="channel-desc">Thoughts on tech, strategy, and builds.</p>
+              </div>
+            </a>
+
+            <!-- Telegram Direct -->
+            <a class="channel-card tg" href="https://t.me/therajputaakash" target="_blank" rel="noopener noreferrer">
+              <div class="hover-sweep"></div>
+              <div class="channel-top">
+                <div class="platform-icon-box tg-grad">TG</div>
+                <span class="ext-arrow">&#8599;</span>
+              </div>
+              <div>
+                <div class="channel-name">Telegram</div>
+                <div class="channel-handle">@therajputaakash</div>
+                <p class="channel-desc">Direct contact and collaborations.</p>
+              </div>
+            </a>
+
+            <!-- Blood Network -->
+            <a class="channel-card bn" href="https://t.me/networkblood" target="_blank" rel="noopener noreferrer">
+              <div class="hover-sweep"></div>
+              <div class="channel-top">
+                <div class="platform-icon-box bn-grad">BN</div>
+                <span class="ext-arrow">&#8599;</span>
+              </div>
+              <div>
+                <div class="channel-name">Blood Network</div>
+                <div class="channel-handle">@networkblood</div>
+                <p class="channel-desc">Telegram channel for network configs &amp; updates.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- DOSSIER TELEMETRY -->
+        <div class="dossier-panel">
+          <div class="stats-row">
+            <div class="stat-tile">
+              <div class="stat-label">BASE</div>
+              <div class="stat-value">Patna, Bihar</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">ATMOSPHERE</div>
+              <div id="statThemeValue" class="stat-value">Tsukuyomi</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">COMMUNITY</div>
+              <div class="stat-value">Blood Network</div>
+            </div>
+          </div>
+
+          <div class="action-strip">
+            <span class="action-meta">TIP: Hover over the Identity Pass for 3D holographic foil tilt.</span>
+            <div class="action-btn-group">
+              <button id="quickFlipBtn" class="ctrl-btn" type="button">FLIP PASS</button>
+            </div>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          &copy; <span id="year"></span> Aakash Singh Rajput (@therajputaakash). Built for the web.
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast" role="status" aria-live="polite">Copied to clipboard</div>
 
   <script>
-    // Auto year
-    document.getElementById('year').textContent = new Date().getFullYear();
+    (() => {
+      document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Copy link button
-    const shareBtn = document.getElementById('shareBtn');
-    const toast = document.getElementById('toast');
-    shareBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText(window.location.href).then(() => {
+      const toast = document.getElementById('toast');
+      let toastTimer;
+      function showToast(msg) {
+        toast.textContent = msg;
         toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 2200);
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+
+      /* ======================================================================
+         1. 3-MODE ATMOSPHERE SYSTEM + GENJUTSU FLASH
+         ====================================================================== */
+      const themes = [
+        { id: 'tsukuyomi', label: 'TSUKUYOMI', display: 'Tsukuyomi', accent: '#ef4444', moon: 'rgba(220, 38, 38, 0.22)' },
+        { id: 'akatsuki-gold', label: 'AKATSUKI GOLD', display: 'Akatsuki Gold', accent: '#f59e0b', moon: 'rgba(245, 158, 11, 0.22)' },
+        { id: 'editorial-light', label: 'EDITORIAL LIGHT', display: 'Editorial Light', accent: '#dc2626', moon: 'rgba(220, 38, 38, 0.14)' }
+      ];
+      let currentThemeIdx = 0;
+
+      const htmlEl = document.documentElement;
+      const themeCycleBtn = document.getElementById('themeCycleBtn');
+      const themeLabel = document.getElementById('themeLabel');
+      const statThemeValue = document.getElementById('statThemeValue');
+      const genjutsuFlash = document.getElementById('genjutsuFlash');
+      const genjutsuBtn = document.getElementById('genjutsuBtn');
+
+      function triggerGenjutsuFlash() {
+        genjutsuFlash.classList.add('active');
+        setTimeout(() => genjutsuFlash.classList.remove('active'), 230);
+      }
+
+      function applyTheme(idx) {
+        currentThemeIdx = idx % themes.length;
+        const t = themes[currentThemeIdx];
+        htmlEl.setAttribute('data-theme', t.id);
+        themeLabel.textContent = t.label;
+        statThemeValue.textContent = t.display;
+        triggerGenjutsuFlash();
+      }
+
+      themeCycleBtn.addEventListener('click', () => applyTheme(currentThemeIdx + 1));
+      genjutsuBtn.addEventListener('click', triggerGenjutsuFlash);
+
+      /* ======================================================================
+         2. LIVE IST CLOCK
+         ====================================================================== */
+      const istClock = document.getElementById('istClock');
+      function updateISTClock() {
+        const now = new Date();
+        const formatted = new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        }).format(now);
+        istClock.textContent = `IST ${formatted}`;
+      }
+      updateISTClock();
+      setInterval(updateISTClock, 1000);
+
+      /* ======================================================================
+         3. 3D HOLOGRAPHIC CARD TILT, FLIP & PORTRAIT UPLOADER
+         ====================================================================== */
+      const idCardWrap = document.getElementById('idCardWrap');
+      const holoSheens = document.querySelectorAll('.holo-sheen');
+      const flipToBackBtn = document.getElementById('flipToBackBtn');
+      const flipToFrontBtn = document.getElementById('flipToFrontBtn');
+      const quickFlipBtn = document.getElementById('quickFlipBtn');
+
+      function toggleFlip() {
+        idCardWrap.classList.toggle('flipped');
+      }
+
+      flipToBackBtn.addEventListener('click', toggleFlip);
+      flipToFrontBtn.addEventListener('click', toggleFlip);
+      quickFlipBtn.addEventListener('click', toggleFlip);
+
+      idCardWrap.addEventListener('mousemove', (e) => {
+        const rect = idCardWrap.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        const rotY = (x - 0.5) * 16;
+        const rotX = (0.5 - y) * 16;
+
+        idCardWrap.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+        const px = `${(x * 100).toFixed(1)}%`;
+        const py = `${(y * 100).toFixed(1)}%`;
+        holoSheens.forEach((sheen) => {
+          sheen.style.setProperty('--px', px);
+          sheen.style.setProperty('--py', py);
+        });
       });
-    });
 
-    // Itachi Uchiha Animated Canvas: Flying Crows + Crimson/Gold Embers
-    const canvas = document.getElementById('itachiCanvas');
-    const ctx = canvas.getContext('2d');
-    let W, H;
+      idCardWrap.addEventListener('mouseleave', () => {
+        idCardWrap.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
 
-    function resize() {
-      W = canvas.width = window.innerWidth;
-      H = canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resize);
-    resize();
+      const portraitUpload = document.getElementById('portraitUpload');
+      const portraitInner = document.getElementById('portraitInner');
+      portraitUpload.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          portraitInner.innerHTML = `<img src="${ev.target.result}" alt="Aakash Singh Rajput portrait" />`;
+        };
+        reader.readAsDataURL(file);
+      });
 
-    // Embers (Crimson & Gold)
-    const emberCount = Math.min(55, Math.floor(W / 12));
-    const embers = Array.from({ length: emberCount }, () => ({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: Math.random() * 2.2 + 0.6,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: -(Math.random() * 0.6 + 0.2),
-      alpha: Math.random() * 0.7 + 0.2,
-      pulse: Math.random() * 0.02 + 0.006,
-      isRed: Math.random() > 0.35
-    }));
+      /* ======================================================================
+         4. QUOTE CYCLER, SHARE LINK & HANDLE COPY
+         ====================================================================== */
+      const quotes = [
+        '"People live their lives bound by what they accept as correct and true. That is how they define reality."',
+        '"Discipline is choosing between what you want now and what you want most."',
+        '"Growth occurs when one goes beyond one\'s limits. Realizing that is also part of training."',
+        '"Knowledge and awareness are vague, and perhaps better called illusions."'
+      ];
+      let quoteIdx = 0;
+      const quoteText = document.getElementById('quoteText');
+      const quoteNextBtn = document.getElementById('quoteNextBtn');
 
-    // Flying Crows
-    const crowCount = Math.min(14, Math.max(8, Math.floor(W / 95)));
-    const crows = Array.from({ length: crowCount }, () => ({
-      x: Math.random() * W,
-      y: Math.random() * H * 0.85,
-      size: Math.random() * 11 + 8,
-      speed: Math.random() * 1.1 + 0.55,
-      vy: (Math.random() - 0.5) * 0.3,
-      wingPhase: Math.random() * Math.PI * 2,
-      wingSpeed: Math.random() * 0.12 + 0.08,
-      opacity: Math.random() * 0.45 + 0.35
-    }));
+      quoteNextBtn.addEventListener('click', () => {
+        quoteText.style.opacity = '0';
+        setTimeout(() => {
+          quoteIdx = (quoteIdx + 1) % quotes.length;
+          quoteText.textContent = quotes[quoteIdx];
+          quoteText.style.opacity = '1';
+        }, 180);
+      });
 
-    function drawCrow(c) {
-      const flap = Math.sin(c.wingPhase) * c.size * 0.75;
-      ctx.save();
-      ctx.translate(c.x, c.y);
-      ctx.strokeStyle = `rgba(12, 8, 12, ${c.opacity + 0.25})`;
-      ctx.fillStyle = `rgba(10, 6, 10, ${c.opacity + 0.25})`;
-      ctx.lineWidth = Math.max(1.6, c.size * 0.16);
-      ctx.lineCap = 'round';
-      ctx.shadowBlur = 8;
-      ctx.shadowColor = 'rgba(220, 38, 38, 0.55)';
+      document.getElementById('shareBtn').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          showToast('Profile link copied to clipboard');
+        } catch {
+          showToast('Copy failed — use browser address bar');
+        }
+      });
 
-      // Left wing
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.quadraticCurveTo(-c.size * 0.55, -c.size * 0.45 + flap, -c.size * 1.15, flap * 0.8);
-      // Right wing
-      ctx.moveTo(0, 0);
-      ctx.quadraticCurveTo(c.size * 0.55, -c.size * 0.45 + flap, c.size * 1.15, flap * 0.8);
-      ctx.stroke();
+      document.getElementById('copyHandleBtn').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('@therajputaakash');
+          showToast('@therajputaakash copied');
+        } catch {
+          showToast('@therajputaakash');
+        }
+      });
 
-      // Small body dot
-      ctx.beginPath();
-      ctx.ellipse(0, 1, c.size * 0.22, c.size * 0.12, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
+      /* ======================================================================
+         5. TYPEWRITER SUBTITLE
+         ====================================================================== */
+      const phrases = [
+        'Tech & Networking // Digital Projects // Personal Mastery',
+        'Custom proxy configs, tunneling setups & Blood Network.',
+        'Discipline, meditation, strategy & continuous growth.'
+      ];
+      const typewriterEl = document.getElementById('typewriterText');
+      let phraseIdx = 0;
+      let charIdx = 0;
+      let deleting = false;
 
-    function animate() {
-      ctx.clearRect(0, 0, W, H);
-
-      // Draw Embers
-      for (const e of embers) {
-        e.x += e.vx;
-        e.y += e.vy;
-        e.alpha += e.pulse;
-        if (e.alpha > 0.9 || e.alpha < 0.15) e.pulse *= -1;
-        if (e.y < -10) { e.y = H + 10; e.x = Math.random() * W; }
-        if (e.x < -10) e.x = W + 10;
-        if (e.x > W + 10) e.x = -10;
-
-        ctx.beginPath();
-        ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
-        if (e.isRed) {
-          ctx.fillStyle = `rgba(239, 68, 68, ${e.alpha})`;
-          ctx.shadowColor = 'rgba(220, 38, 38, 0.9)';
+      function tickTypewriter() {
+        const current = phrases[phraseIdx];
+        if (!deleting) {
+          charIdx++;
+          typewriterEl.textContent = current.slice(0, charIdx);
+          if (charIdx === current.length) {
+            deleting = true;
+            setTimeout(tickTypewriter, 1900);
+            return;
+          }
+          setTimeout(tickTypewriter, 42);
         } else {
-          ctx.fillStyle = `rgba(243, 214, 137, ${e.alpha})`;
-          ctx.shadowColor = 'rgba(212, 175, 55, 0.8)';
+          charIdx--;
+          typewriterEl.textContent = current.slice(0, charIdx);
+          if (charIdx === 0) {
+            deleting = false;
+            phraseIdx = (phraseIdx + 1) % phrases.length;
+            setTimeout(tickTypewriter, 350);
+            return;
+          }
+          setTimeout(tickTypewriter, 24);
         }
-        ctx.shadowBlur = 10;
+      }
+      tickTypewriter();
+
+      /* ======================================================================
+         6. FULL-VIEWPORT CANVAS: BLOOD MOON, CROW VORTEX & EMBERS
+         ====================================================================== */
+      const canvas = document.getElementById('vortexCanvas');
+      const ctx = canvas.getContext('2d');
+      const vortexToggleBtn = document.getElementById('vortexToggleBtn');
+      let vortexEnabled = true;
+
+      vortexToggleBtn.addEventListener('click', () => {
+        vortexEnabled = !vortexEnabled;
+        vortexToggleBtn.textContent = vortexEnabled ? 'VORTEX: ON' : 'VORTEX: OFF';
+        vortexToggleBtn.classList.toggle('active-state', vortexEnabled);
+        if (!vortexEnabled) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      });
+
+      let width = 0;
+      let height = 0;
+      function resizeCanvas() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      const embers = Array.from({ length: 42 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 2 + 0.8,
+        vy: -(Math.random() * 0.65 + 0.25),
+        vx: (Math.random() - 0.5) * 0.45,
+        alpha: Math.random() * 0.65 + 0.2
+      }));
+
+      const crows = Array.from({ length: 14 }, (_, i) => ({
+        angle: (Math.PI * 2 * i) / 14,
+        radius: 90 + Math.random() * 190,
+        speed: 0.004 + Math.random() * 0.006,
+        size: 7 + Math.random() * 6,
+        flapOffset: Math.random() * Math.PI * 2
+      }));
+
+      let frame = 0;
+      function drawCrow(cx, cy, size, flap) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.beginPath();
+        ctx.moveTo(-size, flap * size * 0.45);
+        ctx.quadraticCurveTo(-size * 0.4, -size * 0.5, 0, 0);
+        ctx.quadraticCurveTo(size * 0.4, -size * 0.5, size, flap * size * 0.45);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function renderCanvas() {
+        requestAnimationFrame(renderCanvas);
+        if (!vortexEnabled) return;
+
+        frame += 0.05;
+        ctx.clearRect(0, 0, width, height);
+
+        const t = themes[currentThemeIdx];
+        const moonX = width * 0.18;
+        const moonY = height * 0.26;
+        const moonR = Math.min(width, height) * 0.14;
+
+        const grad = ctx.createRadialGradient(moonX, moonY, moonR * 0.15, moonX, moonY, moonR * 2.1);
+        grad.addColorStop(0, t.moon);
+        grad.addColorStop(0.5, 'rgba(239, 68, 68, 0.05)');
+        grad.addColorStop(1, 'transparent');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, moonR * 2.1, 0, Math.PI * 2);
         ctx.fill();
-      }
 
-      // Draw Flying Crows
-      for (const c of crows) {
-        c.x += c.speed;
-        c.y += c.vy + Math.sin(c.wingPhase * 0.5) * 0.18;
-        c.wingPhase += c.wingSpeed;
-        if (c.x > W + 40) {
-          c.x = -40;
-          c.y = Math.random() * H * 0.85;
+        ctx.fillStyle = t.moon;
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, moonR * 0.72, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = t.id === 'editorial-light' ? 'rgba(15, 23, 42, 0.28)' : 'rgba(255, 255, 255, 0.26)';
+        ctx.lineWidth = 1.6;
+        for (const c of crows) {
+          c.angle += c.speed;
+          const x = moonX + Math.cos(c.angle) * c.radius;
+          const y = moonY + Math.sin(c.angle) * (c.radius * 0.55);
+          const flap = Math.sin(frame * 2.4 + c.flapOffset);
+          drawCrow(x, y, c.size, flap);
         }
-        if (c.y < -30) c.y = H * 0.8;
-        if (c.y > H + 30) c.y = 20;
-        drawCrow(c);
+
+        ctx.fillStyle = t.accent;
+        for (const e of embers) {
+          e.y += e.vy;
+          e.x += e.vx + Math.sin(frame + e.y * 0.01) * 0.2;
+          if (e.y < -10) {
+            e.y = height + 10;
+            e.x = Math.random() * width;
+          }
+          ctx.globalAlpha = e.alpha;
+          ctx.beginPath();
+          ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
       }
 
-      requestAnimationFrame(animate);
-    }
-    animate();
+      renderCanvas();
+    })();
   </script>
 </body>
 </html>
