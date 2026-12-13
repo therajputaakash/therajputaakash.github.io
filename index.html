@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aakash Singh Rajput | Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #08070b;
+      --surface: #121018;
+      --surface-elevated: #191622;
+      --gold-light: #f5e1a4;
+      --gold: #d4af37;
+      --gold-dark: #997319;
+      --border-gold: rgba(212, 175, 55, 0.25);
+      --border-gold-strong: rgba(212, 175, 55, 0.55);
+      --text: #f8f5ee;
+      --muted: #a69e8e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(120, 25, 45, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(30, 45, 95, 0.16), transparent 40%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+      display: flex;
+      justify-content: center;
+      padding: 2.5rem 1.15rem 4rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 740px;
+    }
+
+    /* Royal Hero Frame */
+    .hero {
+      background: linear-gradient(180deg, rgba(25, 22, 34, 0.92), rgba(14, 12, 20, 0.96));
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 3rem 2rem 2.5rem;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(245, 225, 164, 0.18);
+      margin-bottom: 2rem;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: var(--gold);
+      border-style: solid;
+      opacity: 0.7;
+    }
+
+    .hero::before {
+      top: 14px;
+      left: 14px;
+      border-width: 2px 0 0 2px;
+      border-top-left-radius: 4px;
+    }
+
+    .hero::after {
+      bottom: 14px;
+      right: 14px;
+      border-width: 0 2px 2px 0;
+      border-bottom-right-radius: 4px;
+    }
+
+    .crest-wrap {
+      width: 114px;
+      height: 114px;
+      margin: 0 auto 1.35rem;
+      padding: 4px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+      box-shadow: 0 0 35px rgba(212, 175, 55, 0.25);
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #241f31, #0c0a12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+      overflow: hidden;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .subtitle-tag {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.85rem, 4.5vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: linear-gradient(180deg, #fff8e3 0%, #e5c467 60%, #b78d28 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.35rem;
+    }
+
+    .handle {
+      color: var(--muted);
+      font-size: 0.92rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 1.25rem;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin: 0 auto 1.25rem;
+      max-width: 240px;
+    }
+
+    .divider span {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .diamond {
+      width: 7px;
+      height: 7px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      flex: none !important;
+    }
+
+    .bio {
+      color: #d8d1c5;
+      max-width: 520px;
+      margin: 0 auto 1.75rem;
+      font-size: 0.96rem;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.5rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), #b98e27);
+      color: #141008;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.25);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.38);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.1);
+      border-color: var(--border-gold-strong);
+      transform: translateY(-2px);
+    }
+
+    /* Section Titles */
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2.25rem 0 1rem;
+    }
+
+    .section-heading h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .section-heading::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, var(--border-gold), transparent);
+    }
+
+    /* Pillars Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 1.4rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-gold-strong);
+      background: var(--surface-elevated);
+    }
+
+    .card-num {
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      color: var(--gold);
+      letter-spacing: 0.14em;
+      margin-bottom: 0.45rem;
+    }
+
+    .card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 0.45rem;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Social Links */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border-gold);
+      padding: 1.05rem 1.35rem;
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .link-item:hover {
+      transform: translateX(5px);
+      border-color: var(--border-gold-strong);
+      background: var(--surface-elevated);
+    }
+
+    .link-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .emblem {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: rgba(212, 175, 55, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--gold-light);
+    }
+
+    .link-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      display: block;
+    }
+
+    .link-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .arrow {
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #141008;
+      padding: 0.65rem 1.35rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      opacity: 0;
+      transition: all 0.25s ease;
+      pointer-events: none;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <div class="crest-wrap">
+        <!-- To use a photo, replace "AR" with: <img src="photo.jpg" alt="Aakash Singh Rajput"> -->
+        <div class="avatar">AR</div>
+      </div>
+
+      <div class="subtitle-tag">Official Profile</div>
+      <h1>Aakash Singh Rajput</h1>
+      <div class="handle">@therajputaakash</div>
+
+      <div class="divider">
+        <span></span>
+        <span class="diamond"></span>
+        <span></span>
+      </div>
+
+      <p class="bio">
+        Driven by discipline, strategy, and continuous growth. Connect with me on Instagram and YouTube to follow my journey and updates.
+      </p>
+
+      <div class="actions">
+        <a href="https://instagram.com/therajputaakash" target="_blank" rel="noopener" class="btn btn-gold">Follow on Instagram</a>
+        <button class="btn btn-outline" id="shareBtn">Copy Profile Link</button>
+      </div>
+    </section>
+
+    <div class="section-heading">
+      <h2>Pillars</h2>
+    </div>
+
+    <section class="grid">
+      <div class="card">
+        <div class="card-num">I.</div>
+        <h3>Discipline & Strength</h3>
+        <p>Committed to daily physical conditioning, competitive sports spirit, and building a resilient routine.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">II.</div>
+        <h3>Tech & Networking</h3>
+        <p>Exploring custom network configurations, tunneling protocols, and building digital projects and communities.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">III.</div>
+        <h3>Strategy & Mindset</h3>
+        <p>Grounded in daily meditation, sharp strategic thinking, and purposeful leadership in every challenge.</p>
+      </div>
+    </section>
+
+    <div class="section-heading">
+      <h2>Connect</h2>
+    </div>
+
+    <section class="links">
+      <a class="link-item" href="https://instagram.com/therajputaakash" target="_blank" rel="noopener">
+        <div class="link-left">
+          <div class="emblem">IG</div>
+          <div>
+            <span class="link-title">Instagram</span>
+            <span class="link-sub">@therajputaakash</span>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+
+      <a class="link-item" href="https://youtube.com/@therajputaakash" target="_blank" rel="noopener">
+        <div class="link-left">
+          <div class="emblem">YT</div>
+          <div>
+            <span class="link-title">YouTube</span>
+            <span class="link-sub">@therajputaakash</span>
+          </div>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+    </section>
+
+    <footer>
+      © <span id="year"></span> AAKASH SINGH RAJPUT · ALL RIGHTS RESERVED
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">Profile link copied</div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const shareBtn = document.getElementById('shareBtn');
+    const toast = document.getElementById('toast');
+
+    shareBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
+      });
+    });
+  </script>
+</body>
+</html>
