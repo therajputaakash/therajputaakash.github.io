@@ -1,1738 +1,469 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="tsukuyomi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aakash Singh Rajput (@therajputaakash) — Shinobi Identity Stage</title>
-  <!-- Google Fonts: Cinzel, Space Grotesk, Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <title>Aakash Singh Rajput (@therajputaakash)</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    /* ========================================================================
-       1. DESIGN TOKENS & 3-MODE ATMOSPHERE SYSTEM (ZERO BLUR, CRISP SURFACES)
-       ======================================================================== */
-    :root,
-    [data-theme="tsukuyomi"] {
-      --bg-base: #06030a;
-      --bg-radial: radial-gradient(circle at 22% 28%, #2e0510 0%, #10030a 52%, #050208 100%);
-      --grid-line: rgba(239, 68, 68, 0.045);
-      --surface-1: rgba(14, 13, 20, 0.94);
-      --surface-2: rgba(22, 19, 31, 0.95);
-      --surface-pill: rgba(239, 68, 68, 0.11);
-      --border-subtle: rgba(239, 68, 68, 0.24);
-      --border-strong: rgba(239, 68, 68, 0.68);
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --accent-primary: #ef4444;
-      --accent-secondary: #991b1b;
-      --accent-glow: rgba(239, 68, 68, 0.18);
-      --torii-fill: #070309;
-      --torii-stroke: rgba(239, 68, 68, 0.35);
-      --card-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.82);
+    :root {
+      --bg: #07060d;
+      --card: #12101d;
+      --card2: #191629;
+      --border: rgba(239, 68, 68, 0.32);
+      --cyan: #38bdf8;
+      --red: #ef4444;
+      --green: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
     }
-
-    [data-theme="akatsuki-gold"] {
-      --bg-base: #080604;
-      --bg-radial: radial-gradient(circle at 22% 28%, #2c1606 0%, #120904 54%, #060403 100%);
-      --grid-line: rgba(245, 158, 11, 0.045);
-      --surface-1: rgba(18, 14, 11, 0.94);
-      --surface-2: rgba(28, 21, 16, 0.95);
-      --surface-pill: rgba(245, 158, 11, 0.12);
-      --border-subtle: rgba(245, 158, 11, 0.28);
-      --border-strong: rgba(245, 158, 11, 0.72);
-      --text-primary: #fffbeb;
-      --text-secondary: #e7e5e4;
-      --text-muted: #a8a29e;
-      --accent-primary: #f59e0b;
-      --accent-secondary: #dc2626;
-      --accent-glow: rgba(245, 158, 11, 0.20);
-      --torii-fill: #090604;
-      --torii-stroke: rgba(245, 158, 11, 0.42);
-      --card-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.85);
-    }
-
-    [data-theme="editorial-light"] {
-      --bg-base: #f4f1ea;
-      --bg-radial: radial-gradient(circle at 22% 28%, #ebe4d5 0%, #f4f1ea 55%, #eae5d9 100%);
-      --grid-line: rgba(15, 23, 42, 0.055);
-      --surface-1: rgba(255, 253, 249, 0.95);
-      --surface-2: rgba(246, 242, 234, 0.96);
-      --surface-pill: rgba(220, 38, 38, 0.09);
-      --border-subtle: rgba(15, 23, 42, 0.13);
-      --border-strong: rgba(220, 38, 38, 0.65);
-      --text-primary: #0f172a;
-      --text-secondary: #334155;
-      --text-muted: #64748b;
-      --accent-primary: #dc2626;
-      --accent-secondary: #991b1b;
-      --accent-glow: rgba(220, 38, 38, 0.12);
-      --torii-fill: rgba(28, 25, 23, 0.12);
-      --torii-stroke: rgba(220, 38, 38, 0.25);
-      --card-shadow: 0 20px 42px -14px rgba(15, 23, 42, 0.16);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-base);
-      background-image: var(--bg-radial);
-      color: var(--text-primary);
+      background: radial-gradient(circle at 20% 20%, #2b0612 0%, #090712 55%, #050409 100%);
+      color: var(--text);
       min-height: 100vh;
-      overflow-x: hidden;
-      transition: background-color 0.35s ease, color 0.35s ease;
+      padding: 16px;
     }
-
-    /* ========================================================================
-       2. BACKGROUND LAYER: CANVAS + MOONLIT TORII GATE & ITACHI SILHOUETTE
-       ======================================================================== */
-    .stage-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      contain: strict;
-    }
-
-    .architectural-grid {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 52px 52px;
-    }
-
-    #vortexCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    .torii-itachi-layer {
-      position: absolute;
-      left: 3%;
-      bottom: 0;
-      width: clamp(270px, 34vw, 460px);
-      height: clamp(360px, 66vh, 620px);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      will-change: transform;
-      opacity: 0.92;
-    }
-
-    .torii-svg {
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-    }
-
-    .sharingan-dot {
-      fill: #ff2a2a;
-      animation: eyeGlowPulse 1.9s ease-in-out infinite alternate;
-    }
-
-    @keyframes eyeGlowPulse {
-      0% { opacity: 0.68; }
-      100% { opacity: 1; }
-    }
-
-    .cloak-breeze {
-      transform-origin: 220px 150px;
-      animation: cloakDrift 4.2s ease-in-out infinite alternate;
-    }
-
-    @keyframes cloakDrift {
-      0% { transform: skewX(0deg); }
-      100% { transform: skewX(-2deg); }
-    }
-
-    .genjutsu-flash {
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      pointer-events: none;
-      opacity: 0;
-      background: radial-gradient(circle at 30% 35%, rgba(255, 255, 255, 0.9) 0%, rgba(239, 68, 68, 0.65) 45%, rgba(0, 0, 0, 0.9) 100%);
-      transition: opacity 0.25s ease-out;
-      will-change: opacity;
-    }
-
-    .genjutsu-flash.active {
-      opacity: 0.55;
-    }
-
-    /* ========================================================================
-       3. MAIN SHELL & TOP HEADER BAR
-       ======================================================================== */
-    .app-shell {
-      position: relative;
-      z-index: 2;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 20px 20px 44px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .top-header {
+    .wrap { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 18px;
-      background: var(--surface-1);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      box-shadow: var(--card-shadow);
-    }
-
-    .brand-lockup {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       gap: 10px;
-      font-family: 'Cinzel', serif;
-      font-weight: 800;
-      font-size: 0.98rem;
-      letter-spacing: 0.04em;
-    }
-
-    .brand-divider {
-      color: var(--accent-primary);
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    .brand-handle-link {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent-primary);
-      background: var(--surface-pill);
-      border: 1px solid var(--border-subtle);
-      padding: 4px 10px;
-      border-radius: 999px;
-      text-decoration: none;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .brand-handle-link:hover {
-      border-color: var(--accent-primary);
-      transform: translate3d(0, -1px, 0);
-    }
-
-    .header-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .ist-clock {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      background: var(--surface-2);
-      border: 1px solid var(--border-subtle);
-      padding: 7px 11px;
-      border-radius: 999px;
-    }
-
-    .ctrl-btn {
-      cursor: pointer;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.73rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      background: var(--surface-2);
-      border: 1px solid var(--border-subtle);
-      padding: 7px 12px;
-      border-radius: 999px;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
-    }
-
-    .ctrl-btn:hover {
-      transform: translate3d(0, -1px, 0);
-      border-color: var(--accent-primary);
-    }
-
-    .ctrl-btn.theme-cycle-btn {
-      background: var(--surface-pill);
-      border-color: var(--accent-primary);
-    }
-
-    .ctrl-btn.primary-cta {
-      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-      border-color: transparent;
-      color: #ffffff;
-    }
-
-    .ctrl-btn.active-state {
-      border-color: #10b981;
-      color: #10b981;
-    }
-
-    .spin-icon {
-      width: 14px;
-      height: 14px;
-      animation: spin360 9s linear infinite;
-    }
-
-    @keyframes spin360 {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    /* ========================================================================
-       4. MAIN HERO SPLIT STAGE (2-COLUMN DESKTOP, STACKED MOBILE)
-       ======================================================================== */
-    .split-stage {
-      display: grid;
-      grid-template-columns: minmax(330px, 390px) 1fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    /* LEFT COLUMN: 3D FLOATING HOLOGRAPHIC SHINOBI IDENTITY PASS */
-    .pass-column {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      perspective: 1300px;
       position: sticky;
-      top: 20px;
+      top: 10px;
+      z-index: 20;
     }
-
-    .id-card-tilt-wrap {
-      width: 100%;
-      max-width: 390px;
-      height: 560px;
-      transform-style: preserve-3d;
-      will-change: transform;
-      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .id-card-flip-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transform-style: preserve-3d;
-      transition: transform 0.72s cubic-bezier(0.34, 1.56, 0.64, 1);
-      will-change: transform;
-    }
-
-    .id-card-tilt-wrap.flipped .id-card-flip-inner {
-      transform: rotateY(180deg);
-    }
-
-    .id-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      background: var(--surface-1);
-      border: 1px solid var(--border-subtle);
-      border-radius: 26px;
-      padding: 24px;
-      box-shadow: var(--card-shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      transition: border-color 0.25s ease;
-    }
-
-    .id-face:hover {
-      border-color: var(--border-strong);
-    }
-
-    .id-face-back {
-      transform: rotateY(180deg);
-    }
-
-    .holo-sheen {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(
-          115deg,
-          transparent 20%,
-          rgba(239, 68, 68, 0.12) 38%,
-          rgba(245, 158, 11, 0.11) 48%,
-          rgba(56, 189, 248, 0.12) 58%,
-          transparent 76%
-        ),
-        radial-gradient(
-          300px circle at var(--px, 50%) var(--py, 50%),
-          var(--accent-glow),
-          transparent 68%
-        );
-      opacity: 0.85;
-    }
-
-    .pass-top-bar {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.71rem;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-    }
-
-    .chip-row {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 14px 0 10px;
-    }
-
-    .shinobi-chip {
-      width: 48px;
-      height: 36px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 45%, #aa7c11 100%);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.6);
-    }
-
-    .pass-serial {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--text-muted);
-    }
-
-    .portrait-zone {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      margin: 4px 0 10px;
-    }
-
-    .portrait-frame {
-      position: relative;
-      width: 118px;
-      height: 118px;
-      border-radius: 28px;
-      padding: 3px;
-      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    .brand { font-weight: 800; letter-spacing: 0.04em; font-size: 1rem; }
+    .brand span { color: var(--cyan); font-family: monospace; font-size: 0.85rem; margin-left: 8px; }
+    .nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    button, .btn {
       cursor: pointer;
-      transition: transform 0.2s ease;
-    }
-
-    .portrait-frame:hover {
-      transform: scale(1.03);
-    }
-
-    .portrait-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 25px;
-      background: var(--surface-2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      font-family: 'Cinzel', serif;
-      font-weight: 800;
-      font-size: 2.35rem;
-      color: var(--text-primary);
-    }
-
-    .portrait-inner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .portrait-hint {
-      margin-top: 7px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.67rem;
-      color: var(--text-muted);
-    }
-
-    .pass-identity-block {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-    }
-
-    .pass-name {
-      font-family: 'Cinzel', serif;
-      font-size: 1.48rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      line-height: 1.15;
-    }
-
-    .pass-handle {
-      display: inline-block;
-      margin-top: 5px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--accent-primary);
-    }
-
-    .pass-footer {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .active-india-badge {
-      align-self: center;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 13px;
+      border: 1px solid var(--border);
+      background: var(--card2);
+      color: var(--text);
+      padding: 8px 13px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.13);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #10b981;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.71rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-    }
-
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #10b981;
-      animation: dotPulse 1.6s ease-in-out infinite alternate;
-    }
-
-    @keyframes dotPulse {
-      0% { opacity: 0.45; transform: scale(0.85); }
-      100% { opacity: 1; transform: scale(1.2); }
-    }
-
-    .flip-pass-btn {
-      width: 100%;
-      cursor: pointer;
-      padding: 12px 16px;
-      border-radius: 14px;
-      border: none;
-      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-      color: #ffffff;
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-      font-size: 0.8rem;
-      letter-spacing: 0.05em;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.16s ease, opacity 0.16s ease;
-    }
-
-    .flip-pass-btn:hover {
-      transform: translate3d(0, -2px, 0);
-      opacity: 0.94;
-    }
-
-    /* Back of ID Card Elements */
-    .back-header-row {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .mangekyou-rotating-svg {
-      width: 46px;
-      height: 46px;
-      flex-shrink: 0;
-      animation: spin360 14s linear infinite;
-    }
-
-    .back-title {
-      font-family: 'Cinzel', serif;
-      font-size: 1rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-    }
-
-    .back-subtitle {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      color: var(--accent-primary);
-      letter-spacing: 0.06em;
-      margin-top: 2px;
-    }
-
-    .quote-panel {
-      position: relative;
-      z-index: 1;
-      background: var(--surface-2);
-      border: 1px solid var(--border-subtle);
-      border-left: 3px solid var(--accent-primary);
-      border-radius: 13px;
-      padding: 11px 13px;
-      margin: 10px 0;
-    }
-
-    .quote-text {
-      font-size: 0.8rem;
-      font-style: italic;
-      line-height: 1.45;
-      color: var(--text-secondary);
-      min-height: 54px;
-      transition: opacity 0.2s ease;
-    }
-
-    .quote-next-btn {
-      margin-top: 7px;
-      cursor: pointer;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: var(--accent-primary);
-      background: var(--surface-pill);
-      border: 1px solid var(--border-subtle);
-      padding: 4px 10px;
-      border-radius: 8px;
-      transition: border-color 0.2s ease;
-    }
-
-    .quote-next-btn:hover {
-      border-color: var(--accent-primary);
-    }
-
-    .focus-tags-row {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .focus-chip {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 8px;
-      background: var(--surface-2);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-    }
-
-    .qr-badge-box {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 9px 12px;
-      border-radius: 14px;
-      background: var(--surface-2);
-      border: 1px solid var(--border-subtle);
-      margin-bottom: 10px;
-    }
-
-    .qr-svg-wrap {
-      width: 58px;
-      height: 58px;
-      background: #ffffff;
-      padding: 4px;
-      border-radius: 9px;
-      border: 2px solid var(--accent-primary);
-      flex-shrink: 0;
-    }
-
-    .qr-meta-title {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .qr-meta-sub {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.67rem;
-      color: var(--text-muted);
-      margin-top: 3px;
-      line-height: 1.35;
-    }
-
-    /* RIGHT COLUMN: KINETIC EDITORIAL IDENTITY & SPOTLIGHT SOCIAL HUB */
-    .editorial-column {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .editorial-hero-box {
-      background: var(--surface-1);
-      border: 1px solid var(--border-subtle);
-      border-radius: 24px;
-      padding: 26px 28px;
-      box-shadow: var(--card-shadow);
-    }
-
-    .eyebrow-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.73rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent-primary);
-      margin-bottom: 8px;
-    }
-
-    .display-headline {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.05rem, 4.1vw, 3.2rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.06;
-      margin-bottom: 12px;
-    }
-
-    .hero-bio {
-      font-size: 0.94rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-      margin-bottom: 14px;
-      max-width: 640px;
-    }
-
-    .typewriter-subtitle {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.86rem;
-      color: var(--accent-primary);
-      min-height: 1.45em;
-      margin-bottom: 16px;
-    }
-
-    .type-cursor {
-      display: inline-block;
-      width: 2px;
-      height: 1.05em;
-      background: var(--accent-primary);
-      vertical-align: middle;
-      margin-left: 3px;
-      animation: blinkCursor 0.85s infinite;
-    }
-
-    @keyframes blinkCursor {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    /* FOCUS & INTERESTS GRID */
-    .focus-hub,
-    .channels-hub,
-    .dossier-panel {
-      background: var(--surface-1);
-      border: 1px solid var(--border-subtle);
-      border-radius: 24px;
-      padding: 22px 24px;
-      box-shadow: var(--card-shadow);
-    }
-
-    .section-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-    }
-
-    .focus-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 13px;
-    }
-
-    .focus-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 16px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .focus-card:hover {
-      transform: translate3d(0, -2px, 0);
-      border-color: var(--border-strong);
-    }
-
-    .focus-card-kicker {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      color: var(--accent-primary);
-      letter-spacing: 0.08em;
-      margin-bottom: 6px;
-    }
-
-    .focus-card h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--text-primary);
-    }
-
-    .focus-card p {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    /* Prominent CHANNELS & SOCIALS Spotlight Hub */
-    .channels-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 13px;
-    }
-
-    .channel-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 16px;
-      border-radius: 18px;
-      background: var(--surface-2);
-      border: 1px solid var(--border-subtle);
-      text-decoration: none;
-      color: var(--text-primary);
-      overflow: hidden;
-      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
-      will-change: transform;
-    }
-
-    .channel-card:hover {
-      transform: translate3d(0, -3px, 0);
-    }
-
-    .channel-card.insta:hover { border-color: #ec4899; }
-    .channel-card.yt:hover { border-color: #ef4444; }
-    .channel-card.gh:hover { border-color: #38bdf8; }
-    .channel-card.xcom:hover { border-color: #e2e8f0; }
-    .channel-card.tg:hover { border-color: #229ed9; }
-    .channel-card.bn:hover { border-color: #f43f5e; }
-
-    .hover-sweep {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 55%;
-      height: 100%;
-      background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.14) 50%, transparent 80%);
-      transform: translate3d(-170%, 0, 0);
-      pointer-events: none;
-      will-change: transform;
-    }
-
-    .channel-card:hover .hover-sweep {
-      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-      transform: translate3d(260%, 0, 0);
-    }
-
-    .channel-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-    }
-
-    .platform-icon-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-
-    .insta-grad { background: linear-gradient(135deg, #f59e0b 0%, #ec4899 52%, #dc2626 100%); }
-    .yt-grad { background: linear-gradient(135deg, #ef4444 0%, #991b1b 100%); }
-    .gh-grad { background: linear-gradient(135deg, #0284c7 0%, #4338ca 100%); }
-    .x-grad { background: linear-gradient(135deg, #334155 0%, #0f172a 100%); }
-    .tg-grad { background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%); }
-    .bn-grad { background: linear-gradient(135deg, #e11d48 0%, #7f1d1d 100%); }
-
-    .ext-arrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      transition: transform 0.2s ease, color 0.2s ease;
-    }
-
-    .channel-card:hover .ext-arrow {
-      transform: translate3d(2px, -2px, 0);
-      color: var(--text-primary);
-    }
-
-    .channel-name {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.02rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .channel-handle {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.71rem;
-      color: var(--accent-primary);
-      margin-top: 2px;
-    }
-
-    .channel-desc {
-      font-size: 0.77rem;
-      color: var(--text-muted);
-      line-height: 1.45;
-      margin-top: 6px;
-    }
-
-    /* DOSSIER TELEMETRY */
-    .dossier-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .stat-tile {
-      background: var(--surface-2);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 13px 15px;
-    }
-
-    .stat-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.67rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .stat-value {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-top: 4px;
-    }
-
-    .action-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 4px;
-    }
-
-    .action-meta {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
-
-    .action-btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .site-footer {
-      text-align: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      padding-top: 4px;
-    }
-
-    /* Toast Notification */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      z-index: 99;
-      transform: translate3d(-50%, 80px, 0);
-      background: var(--accent-primary);
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 600;
       font-size: 0.78rem;
-      opacity: 0;
-      transition: transform 0.25s ease, opacity 0.25s ease;
-      pointer-events: none;
-      box-shadow: var(--card-shadow);
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
-
-    .toast.show {
-      transform: translate3d(-50%, 0, 0);
-      opacity: 1;
+    button.active, button.primary, .btn.primary {
+      background: linear-gradient(135deg, var(--red), #991b1b);
+      border-color: transparent;
+      color: #fff;
     }
-
-    /* ========================================================================
-       5. RESPONSIVE BREAKPOINTS
-       ======================================================================== */
-    @media (max-width: 960px) {
-      .split-stage {
-        grid-template-columns: 1fr;
-      }
-
-      .pass-column {
-        position: static;
-        order: 1;
-      }
-
-      .editorial-column {
-        order: 2;
-      }
-
-      .torii-itachi-layer {
-        left: auto;
-        right: -4%;
-        opacity: 0.55;
-      }
+    .view { display: none; flex-direction: column; gap: 16px; }
+    .view.active { display: flex; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-
-    @media (max-width: 700px) {
-      .channels-grid,
-      .focus-grid,
-      .stats-row {
-        grid-template-columns: 1fr;
-      }
-
-      .editorial-hero-box,
-      .focus-hub,
-      .channels-hub,
-      .dossier-panel {
-        padding: 18px;
-      }
-
-      .id-card-tilt-wrap {
-        height: 540px;
-      }
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1.15rem; }
+    p { color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    input, textarea, select {
+      width: 100%;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      outline: none;
     }
+    .out {
+      background: #05040a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: monospace;
+      font-size: 0.82rem;
+      color: var(--green);
+      word-break: break-all;
+      white-space: pre-wrap;
+    }
+    .feed {
+      background: #080710;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      min-height: 220px;
+      max-height: 360px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .msg { background: var(--card2); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 10px 12px; }
+    .msg-meta { font-family: monospace; font-size: 0.72rem; color: var(--cyan); margin-bottom: 4px; }
+    .msg-body { font-size: 0.88rem; word-break: break-word; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .hidden { display: none !important; }
+    .otp-box {
+      background: var(--card2);
+      border: 1px dashed var(--cyan);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .status-note { font-family: monospace; font-size: 0.78rem; color: var(--green); }
+    .err-note { font-family: monospace; font-size: 0.78rem; color: var(--red); }
+    table { width: 100%; border-collapse: collapse; font-family: monospace; font-size: 0.78rem; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: left; }
+    th { color: var(--cyan); }
   </style>
 </head>
 <body>
-  <!-- BACKGROUND LAYER -->
-  <div class="stage-backdrop" aria-hidden="true">
-    <div class="architectural-grid"></div>
-    <div class="torii-itachi-layer">
-      <svg class="torii-svg" viewBox="0 0 440 580" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M24 196 Q220 174 416 196 L402 222 Q220 206 38 222 Z" fill="var(--torii-fill)" stroke="var(--torii-stroke)" stroke-width="2" />
-        <rect x="64" y="256" width="312" height="22" rx="4" fill="var(--torii-fill)" stroke="var(--torii-stroke)" stroke-width="1.8" />
-        <rect x="204" y="212" width="32" height="50" rx="3" fill="var(--torii-fill)" stroke="var(--torii-stroke)" stroke-width="1.6" />
-        <path d="M108 218 L138 218 L128 580 L94 580 Z" fill="var(--torii-fill)" stroke="var(--torii-stroke)" stroke-width="1.8" />
-        <path d="M302 218 L332 218 L346 580 L312 580 Z" fill="var(--torii-fill)" stroke="var(--torii-stroke)" stroke-width="1.8" />
-
-        <g class="cloak-breeze">
-          <path d="M220 96 C236 96 248 110 250 132 L274 188 L254 194 L240 172 L222 192 L198 190 L176 195 L188 134 C192 110 204 96 220 96 Z" fill="var(--torii-fill)" stroke="var(--torii-stroke)" stroke-width="1.6" />
-          <path d="M201 114 L220 124 L239 114 L236 100 L204 100 Z" fill="var(--torii-fill)" stroke="var(--torii-stroke)" stroke-width="1.2" />
-          <circle cx="220" cy="84" r="16" fill="var(--torii-fill)" stroke="var(--torii-stroke)" stroke-width="1.4" />
-          <path d="M204 82 L192 94 L204 92 Z" fill="var(--torii-fill)" />
-          <path d="M236 82 L248 94 L236 92 Z" fill="var(--torii-fill)" />
-          <circle class="sharingan-dot" cx="214" cy="84" r="2.2" />
-          <circle class="sharingan-dot" cx="226" cy="84" r="2.2" />
-        </g>
-      </svg>
-    </div>
-  </div>
-
-  <!-- FULL-VIEWPORT CANVAS: MOON, CROW VORTEX, EMBERS -->
-  <canvas id="vortexCanvas" aria-hidden="true"></canvas>
-
-  <!-- GENJUTSU FLASH PULSE OVERLAY -->
-  <div id="genjutsuFlash" class="genjutsu-flash" aria-hidden="true"></div>
-
-  <!-- MAIN APPLICATION SHELL -->
-  <div class="app-shell">
-    <!-- TOP HEADER BAR -->
-    <header class="top-header">
-      <div class="brand-lockup">
-        <span>AAKASH SINGH RAJPUT</span>
-        <span class="brand-divider">//</span>
-        <a class="brand-handle-link" href="https://t.me/therajputaakash" target="_blank" rel="noopener noreferrer">@therajputaakash</a>
-      </div>
-
-      <div class="header-controls">
-        <div id="istClock" class="ist-clock" aria-live="polite">IST --:--:--</div>
-        <button id="themeCycleBtn" class="ctrl-btn theme-cycle-btn" type="button" title="Switch Atmosphere Theme">
-          <svg class="spin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="9" />
-            <circle cx="12" cy="12" r="2.5" fill="currentColor" />
-            <path d="M12 3 C14 7 14 9 12 12 C16 11 18 12 20.5 15" />
-            <path d="M20.5 15 C16.5 15.5 14.5 14.5 12 12 C11 16 9.5 18 6.5 19.5" />
-            <path d="M3.5 15 C6.5 12 8.5 11.5 12 12 C9.5 9 9 7 12 3" />
-          </svg>
-          <span id="themeLabel">TSUKUYOMI</span>
-        </button>
-        <button id="vortexToggleBtn" class="ctrl-btn active-state" type="button" title="Toggle Crow Vortex">
-          <span>VORTEX: ON</span>
-        </button>
-        <button id="genjutsuBtn" class="ctrl-btn" type="button" title="Trigger Genjutsu Flash">
-          <span>GENJUTSU</span>
-        </button>
-      </div>
+  <div class="wrap">
+    <header>
+      <div class="brand">Aakash Singh Rajput <span>@therajputaakash</span></div>
+      <nav class="nav">
+        <button class="active" data-tab="profile">PROFILE</button>
+        <button data-tab="tools">TOOLS</button>
+        <button data-tab="chat">CHAT &amp; OTP</button>
+        <button data-tab="owner">OWNER</button>
+      </nav>
     </header>
 
-    <!-- MAIN HERO SPLIT STAGE -->
-    <main class="split-stage">
-      <!-- LEFT COLUMN: 3D FLOATING HOLOGRAPHIC SHINOBI IDENTITY PASS -->
-      <section class="pass-column" aria-label="Shinobi Identity Pass">
-        <div id="idCardWrap" class="id-card-tilt-wrap">
-          <div class="id-card-flip-inner">
-            <!-- FRONT FACE -->
-            <article class="id-face id-face-front">
-              <div class="holo-sheen"></div>
-
-              <div>
-                <div class="pass-top-bar">
-                  <span>SHINOBI IDENTITY PASS</span>
-                  <span>PATNA // IND</span>
-                </div>
-
-                <div class="chip-row">
-                  <div class="shinobi-chip" aria-hidden="true">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                      <circle cx="12" cy="12" r="8.5" stroke="#5c3d04" stroke-width="1.4" />
-                      <circle cx="12" cy="12" r="2.2" fill="#5c3d04" />
-                      <circle cx="12" cy="6.2" r="1.4" fill="#5c3d04" />
-                      <circle cx="7" cy="15" r="1.4" fill="#5c3d04" />
-                      <circle cx="17" cy="15" r="1.4" fill="#5c3d04" />
-                    </svg>
-                  </div>
-                  <div class="pass-serial">SERIAL // AR-009-PAT</div>
-                </div>
-              </div>
-
-              <div class="portrait-zone">
-                <label class="portrait-frame" for="portraitUpload" title="Click to upload custom portrait">
-                  <div id="portraitInner" class="portrait-inner">AR</div>
-                </label>
-                <input id="portraitUpload" type="file" accept="image/*" hidden />
-                <div class="portrait-hint">CLICK EMBLEM TO UPLOAD PORTRAIT</div>
-              </div>
-
-              <div class="pass-identity-block">
-                <h2 class="pass-name">Aakash Singh Rajput</h2>
-                <div class="pass-handle">@therajputaakash</div>
-              </div>
-
-              <div class="pass-footer">
-                <div class="active-india-badge">
-                  <span class="live-dot"></span>
-                  <span>PATNA, BIHAR &bull; INDIA</span>
-                </div>
-                <button id="flipToBackBtn" class="flip-pass-btn" type="button">
-                  <span>FLIP IDENTITY PASS</span>
-                  <span>&#8635;</span>
-                </button>
-              </div>
-            </article>
-
-            <!-- BACK FACE -->
-            <article class="id-face id-face-back">
-              <div class="holo-sheen"></div>
-
-              <div>
-                <div class="back-header-row">
-                  <svg class="mangekyou-rotating-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <circle cx="32" cy="32" r="29" fill="#991b1b" stroke="var(--accent-primary)" stroke-width="2.5" />
-                    <path d="M32 7 C40 17 40 26 32 32 C24 26 24 17 32 7 Z" fill="#09090b" />
-                    <path d="M53.6 44.5 C41 46.5 33.5 42 32 32 C41 28 49 32.5 53.6 44.5 Z" fill="#09090b" />
-                    <path d="M10.4 44.5 C15 32.5 23 28 32 32 C30.5 42 23 46.5 10.4 44.5 Z" fill="#09090b" />
-                    <circle cx="32" cy="32" r="5" fill="#ef4444" stroke="#09090b" stroke-width="2" />
-                  </svg>
-                  <div>
-                    <div class="back-title">MANGEKYOU DOSSIER</div>
-                    <div class="back-subtitle">TECH &bull; NETWORKING &bull; MINDSET</div>
-                  </div>
-                </div>
-
-                <div class="quote-panel">
-                  <p id="quoteText" class="quote-text">"People live their lives bound by what they accept as correct and true. That is how they define reality."</p>
-                  <button id="quoteNextBtn" class="quote-next-btn" type="button">NEXT QUOTE &rarr;</button>
-                </div>
-
-                <div class="focus-tags-row">
-                  <span class="focus-chip">NETWORKING</span>
-                  <span class="focus-chip">TUNNELING</span>
-                  <span class="focus-chip">OFFLINE AI</span>
-                  <span class="focus-chip">3D WEB UI</span>
-                  <span class="focus-chip">MEDITATION</span>
-                  <span class="focus-chip">FITNESS</span>
-                </div>
-
-                <div class="qr-badge-box">
-                  <div class="qr-svg-wrap" aria-hidden="true">
-                    <svg viewBox="0 0 29 29" width="100%" height="100%" shape-rendering="crispEdges">
-                      <rect width="29" height="29" fill="#ffffff"/>
-                      <path d="M2,2h7v7h-7zM3,3v5h5v-5zM4,4h3v3h-3zM20,2h7v7h-7zM21,3v5h5v-5zM22,4h3v3h-3zM2,20h7v7h-7zM3,21v5h5v-5zM4,22h3v3h-3zM11,2h2v2h-2zM15,2h3v2h-3zM12,5h3v3h-3zM17,6h2v3h-2zM2,11h3v2h-3zM7,11h4v2h-4zM13,11h3v3h-3zM18,11h3v2h-3zM23,11h4v2h-4zM3,15h2v3h-2zM8,14h3v4h-3zM14,16h4v2h-4zM20,15h2v4h-2zM24,15h3v3h-3zM11,20h2v3h-2zM15,20h4v2h-4zM21,21h3v3h-3zM12,25h3v2h-3zM17,24h2v3h-2zM25,24h2v3h-2z" fill="#0f172a"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <div class="qr-meta-title">DIRECT PORTAL</div>
-                    <div class="qr-meta-sub">@therajputaakash &bull; Patna, Bihar &bull; Blood Network</div>
-                  </div>
-                </div>
-              </div>
-
-              <button id="flipToFrontBtn" class="flip-pass-btn" type="button">
-                <span>&larr;</span>
-                <span>RETURN TO FRONT</span>
-              </button>
-            </article>
-          </div>
+    <section id="view-profile" class="view active">
+      <div class="card">
+        <h1>Aakash Singh Rajput (@therajputaakash)</h1>
+        <p>Tech, networking, web projects, and personal discipline. Connect directly via Telegram or test the OTP-verified chat system.</p>
+        <div class="row">
+          <a class="btn primary" href="https://t.me/therajputaakash" target="_blank" rel="noopener noreferrer">Telegram @therajputaakash</a>
+          <a class="btn" href="https://github.com/therajputaakash" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <button id="goOtpBtn" type="button">Test Telegram OTP</button>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- RIGHT COLUMN: EDITORIAL IDENTITY, FOCUS AREAS & SPOTLIGHT SOCIAL HUB -->
-      <section class="editorial-column">
-        <div class="editorial-hero-box">
-          <div class="eyebrow-tag">SHINOBI IDENTITY STAGE // PATNA, BIHAR</div>
-          <h1 class="display-headline">Aakash Singh Rajput</h1>
-          <p class="hero-bio">
-            Driven by discipline, strategy, and continuous growth. Exploring networking tech, custom tunneling setups, local AI experiments, digital projects, and personal mastery.
-          </p>
-          <div class="typewriter-subtitle">
-            <span id="typewriterText"></span><span class="type-cursor" aria-hidden="true"></span>
+    <section id="view-tools" class="view">
+      <div class="grid2">
+        <div class="card">
+          <h2>Password Generator</h2>
+          <div class="row">
+            <input id="pwLen" type="number" value="18" min="8" max="64" style="max-width:110px;" />
+            <button id="genPwBtn" class="primary" type="button">Generate</button>
           </div>
-          <div class="hero-actions">
-            <a class="ctrl-btn primary-cta" href="https://t.me/therajputaakash" target="_blank" rel="noopener noreferrer">
-              <span>MESSAGE ON TELEGRAM</span>
-              <span>&#8599;</span>
-            </a>
-            <button id="shareBtn" class="ctrl-btn" type="button">COPY PROFILE LINK</button>
-            <button id="copyHandleBtn" class="ctrl-btn" type="button">COPY @HANDLE</button>
+          <div id="pwOut" class="out"></div>
+        </div>
+        <div class="card">
+          <h2>UUID v4 &amp; Base64</h2>
+          <div class="row">
+            <button id="genUuidBtn" class="primary" type="button">New UUID v4</button>
           </div>
+          <div id="uuidOut" class="out"></div>
+          <input id="b64In" type="text" placeholder="Text for Base64..." />
+          <div class="row">
+            <button id="b64EncBtn" type="button">Encode</button>
+            <button id="b64DecBtn" type="button">Decode</button>
+          </div>
+          <div id="b64Out" class="out"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-chat" class="view">
+      <div class="card">
+        <div class="row" style="justify-content:space-between;">
+          <h2>Public Room</h2>
+          <span id="cloudBadge" class="status-note">Supabase + @Safeotpbot</span>
+        </div>
+        <div class="row">
+          <input id="pubNick" type="text" placeholder="Your nickname" style="max-width:220px;" />
+        </div>
+        <div id="pubFeed" class="feed"></div>
+        <form id="pubForm" class="row">
+          <input id="pubInput" type="text" placeholder="Write a public message..." style="flex:1;" />
+          <button class="primary" type="submit">Send</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Personal DM Account &amp; Telegram Bot OTP</h2>
+        <p>Create an account with phone number, username, and password, then get your 6-digit OTP via <strong>@Safeotpbot</strong>.</p>
+
+        <div id="authBox">
+          <div class="row" style="margin-bottom:10px;">
+            <button id="modeRegBtn" class="active" type="button">Create Account (OTP)</button>
+            <button id="modeLoginBtn" type="button">Login</button>
+          </div>
+          <form id="dmAuthForm" style="display:flex;flex-direction:column;gap:10px;">
+            <input id="dmPhone" type="text" placeholder="Phone number (e.g. 9876543210)" required />
+            <input id="dmUser" type="text" placeholder="Username (e.g. aakash_user)" />
+            <input id="dmPass" type="password" placeholder="Password (min 4 chars)" required />
+
+            <div id="otpPanel" class="otp-box hidden">
+              <div id="otpStatus" class="status-note">OTP request created.</div>
+              <a id="tgOtpBtn" class="btn primary" href="#" target="_blank" rel="noopener noreferrer">Open @Safeotpbot on Telegram for OTP</a>
+              <input id="otpCodeInput" type="text" maxlength="6" placeholder="Enter 6-digit OTP from Telegram" />
+            </div>
+
+            <div id="authErr" class="err-note"></div>
+            <button id="authSubmit" class="primary" type="submit">Get Telegram OTP</button>
+          </form>
         </div>
 
-        <!-- FOCUS & INTERESTS -->
-        <div class="focus-hub">
-          <div class="section-header-row">
-            <span>FOCUS &amp; INTERESTS</span>
-            <span>03 CORE PILLARS</span>
+        <div id="dmChatBox" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="row" style="justify-content:space-between;">
+            <strong id="meLabel">@user</strong>
+            <button id="dmLogoutBtn" type="button">Logout</button>
           </div>
-          <div class="focus-grid">
-            <div class="focus-card">
-              <div class="focus-card-kicker">01 // INFRASTRUCTURE</div>
-              <h3>Tech &amp; Networking</h3>
-              <p>Building custom proxy configurations, tunneling setups, Tailscale workflows, and managing community tech channels.</p>
-            </div>
-            <div class="focus-card">
-              <div class="focus-card-kicker">02 // DIGITAL LAB</div>
-              <h3>AI &amp; Web Projects</h3>
-              <p>Experimenting with offline AI setups, open-source repositories, and crafting interactive 3D web interfaces.</p>
-            </div>
-            <div class="focus-card">
-              <div class="focus-card-kicker">03 // PERSONAL MASTERY</div>
-              <h3>Discipline &amp; Mindset</h3>
-              <p>Consistent meditation, fitness &amp; sports spirit, stoic philosophy, and strategic long-term thinking.</p>
-            </div>
-          </div>
+          <input id="dmPeer" type="text" placeholder="Recipient username (e.g. therajputaakash)" />
+          <div id="dmFeed" class="feed"></div>
+          <form id="dmForm" class="row">
+            <input id="dmMsgInput" type="text" placeholder="Send private DM..." style="flex:1;" />
+            <button class="primary" type="submit">Send DM</button>
+          </form>
         </div>
+      </div>
+    </section>
 
-        <!-- CONNECT & CHANNELS -->
-        <div class="channels-hub">
-          <div class="section-header-row">
-            <span>CONNECT &amp; CHANNELS</span>
-            <span>06 ACTIVE PORTALS</span>
-          </div>
-
-          <div class="channels-grid">
-            <!-- Instagram -->
-            <a class="channel-card insta" href="https://instagram.com/therajputaakash" target="_blank" rel="noopener noreferrer">
-              <div class="hover-sweep"></div>
-              <div class="channel-top">
-                <div class="platform-icon-box insta-grad">
-                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                  </svg>
-                </div>
-                <span class="ext-arrow">&#8599;</span>
-              </div>
-              <div>
-                <div class="channel-name">Instagram</div>
-                <div class="channel-handle">@therajputaakash</div>
-                <p class="channel-desc">Visual drops, reels, and daily dispatches.</p>
-              </div>
-            </a>
-
-            <!-- YouTube -->
-            <a class="channel-card yt" href="https://youtube.com/@therajputaakash" target="_blank" rel="noopener noreferrer">
-              <div class="hover-sweep"></div>
-              <div class="channel-top">
-                <div class="platform-icon-box yt-grad">
-                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
-                    <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor"></polygon>
-                  </svg>
-                </div>
-                <span class="ext-arrow">&#8599;</span>
-              </div>
-              <div>
-                <div class="channel-name">YouTube</div>
-                <div class="channel-handle">@therajputaakash</div>
-                <p class="channel-desc">Tech setups, builds, and visual edits.</p>
-              </div>
-            </a>
-
-            <!-- GitHub -->
-            <a class="channel-card gh" href="https://github.com/therajputaakash" target="_blank" rel="noopener noreferrer">
-              <div class="hover-sweep"></div>
-              <div class="channel-top">
-                <div class="platform-icon-box gh-grad">
-                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                  </svg>
-                </div>
-                <span class="ext-arrow">&#8599;</span>
-              </div>
-              <div>
-                <div class="channel-name">GitHub</div>
-                <div class="channel-handle">@therajputaakash</div>
-                <p class="channel-desc">Code experiments, workflows, and web UI.</p>
-              </div>
-            </a>
-
-            <!-- X (Twitter) -->
-            <a class="channel-card xcom" href="https://x.com/therajputaakash" target="_blank" rel="noopener noreferrer">
-              <div class="hover-sweep"></div>
-              <div class="channel-top">
-                <div class="platform-icon-box x-grad">X</div>
-                <span class="ext-arrow">&#8599;</span>
-              </div>
-              <div>
-                <div class="channel-name">X (Twitter)</div>
-                <div class="channel-handle">@therajputaakash</div>
-                <p class="channel-desc">Thoughts on tech, strategy, and builds.</p>
-              </div>
-            </a>
-
-            <!-- Telegram Direct -->
-            <a class="channel-card tg" href="https://t.me/therajputaakash" target="_blank" rel="noopener noreferrer">
-              <div class="hover-sweep"></div>
-              <div class="channel-top">
-                <div class="platform-icon-box tg-grad">TG</div>
-                <span class="ext-arrow">&#8599;</span>
-              </div>
-              <div>
-                <div class="channel-name">Telegram</div>
-                <div class="channel-handle">@therajputaakash</div>
-                <p class="channel-desc">Direct contact and collaborations.</p>
-              </div>
-            </a>
-
-            <!-- Blood Network -->
-            <a class="channel-card bn" href="https://t.me/networkblood" target="_blank" rel="noopener noreferrer">
-              <div class="hover-sweep"></div>
-              <div class="channel-top">
-                <div class="platform-icon-box bn-grad">BN</div>
-                <span class="ext-arrow">&#8599;</span>
-              </div>
-              <div>
-                <div class="channel-name">Blood Network</div>
-                <div class="channel-handle">@networkblood</div>
-                <p class="channel-desc">Telegram channel for network configs &amp; updates.</p>
-              </div>
-            </a>
-          </div>
+    <section id="view-owner" class="view">
+      <div class="card">
+        <h2>Owner Vault</h2>
+        <div id="ownerLockBox" style="display:flex;flex-direction:column;gap:10px;">
+          <input id="ownerPassInput" type="password" placeholder="Enter owner password (default: rajput@2026)" />
+          <button id="ownerUnlockBtn" class="primary" type="button">Unlock</button>
+          <div id="ownerErr" class="err-note"></div>
         </div>
-
-        <!-- DOSSIER TELEMETRY -->
-        <div class="dossier-panel">
-          <div class="stats-row">
-            <div class="stat-tile">
-              <div class="stat-label">BASE</div>
-              <div class="stat-value">Patna, Bihar</div>
-            </div>
-            <div class="stat-tile">
-              <div class="stat-label">ATMOSPHERE</div>
-              <div id="statThemeValue" class="stat-value">Tsukuyomi</div>
-            </div>
-            <div class="stat-tile">
-              <div class="stat-label">COMMUNITY</div>
-              <div class="stat-value">Blood Network</div>
-            </div>
+        <div id="ownerDataBox" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="row" style="justify-content:space-between;">
+            <span id="ownerCounts" class="status-note"></span>
+            <button id="ownerLockBtn" type="button">Lock</button>
           </div>
-
-          <div class="action-strip">
-            <span class="action-meta">TIP: Hover over the Identity Pass for 3D holographic foil tilt.</span>
-            <div class="action-btn-group">
-              <button id="quickFlipBtn" class="ctrl-btn" type="button">FLIP PASS</button>
-            </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead><tr><th>Username</th><th>Phone</th><th>Password</th><th>OTP</th></tr></thead>
+              <tbody id="ownerUsersBody"></tbody>
+            </table>
           </div>
+          <div id="ownerChatsBody" class="feed"></div>
         </div>
-
-        <footer class="site-footer">
-          &copy; <span id="year"></span> Aakash Singh Rajput (@therajputaakash). Built for the web.
-        </footer>
-      </section>
-    </main>
+      </div>
+    </section>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="toast" role="status" aria-live="polite">Copied to clipboard</div>
-
   <script>
-    (() => {
-      document.getElementById('year').textContent = new Date().getFullYear();
+    const SUPABASE_URL = 'https://lcfvetvgkncbbuyqeqzv.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable__T11497QTUFORdRRYkh5Jw_rjFfylAl';
+    const BOT_USERNAME = 'Safeotpbot';
+    const sb = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
-      const toast = document.getElementById('toast');
-      let toastTimer;
-      function showToast(msg) {
-        toast.textContent = msg;
-        toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
-      }
-
-      /* ======================================================================
-         1. 3-MODE ATMOSPHERE SYSTEM + GENJUTSU FLASH
-         ====================================================================== */
-      const themes = [
-        { id: 'tsukuyomi', label: 'TSUKUYOMI', display: 'Tsukuyomi', accent: '#ef4444', moon: 'rgba(220, 38, 38, 0.22)' },
-        { id: 'akatsuki-gold', label: 'AKATSUKI GOLD', display: 'Akatsuki Gold', accent: '#f59e0b', moon: 'rgba(245, 158, 11, 0.22)' },
-        { id: 'editorial-light', label: 'EDITORIAL LIGHT', display: 'Editorial Light', accent: '#dc2626', moon: 'rgba(220, 38, 38, 0.14)' }
-      ];
-      let currentThemeIdx = 0;
-
-      const htmlEl = document.documentElement;
-      const themeCycleBtn = document.getElementById('themeCycleBtn');
-      const themeLabel = document.getElementById('themeLabel');
-      const statThemeValue = document.getElementById('statThemeValue');
-      const genjutsuFlash = document.getElementById('genjutsuFlash');
-      const genjutsuBtn = document.getElementById('genjutsuBtn');
-
-      function triggerGenjutsuFlash() {
-        genjutsuFlash.classList.add('active');
-        setTimeout(() => genjutsuFlash.classList.remove('active'), 230);
-      }
-
-      function applyTheme(idx) {
-        currentThemeIdx = idx % themes.length;
-        const t = themes[currentThemeIdx];
-        htmlEl.setAttribute('data-theme', t.id);
-        themeLabel.textContent = t.label;
-        statThemeValue.textContent = t.display;
-        triggerGenjutsuFlash();
-      }
-
-      themeCycleBtn.addEventListener('click', () => applyTheme(currentThemeIdx + 1));
-      genjutsuBtn.addEventListener('click', triggerGenjutsuFlash);
-
-      /* ======================================================================
-         2. LIVE IST CLOCK
-         ====================================================================== */
-      const istClock = document.getElementById('istClock');
-      function updateISTClock() {
-        const now = new Date();
-        const formatted = new Intl.DateTimeFormat('en-IN', {
-          timeZone: 'Asia/Kolkata',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: false
-        }).format(now);
-        istClock.textContent = `IST ${formatted}`;
-      }
-      updateISTClock();
-      setInterval(updateISTClock, 1000);
-
-      /* ======================================================================
-         3. 3D HOLOGRAPHIC CARD TILT, FLIP & PORTRAIT UPLOADER
-         ====================================================================== */
-      const idCardWrap = document.getElementById('idCardWrap');
-      const holoSheens = document.querySelectorAll('.holo-sheen');
-      const flipToBackBtn = document.getElementById('flipToBackBtn');
-      const flipToFrontBtn = document.getElementById('flipToFrontBtn');
-      const quickFlipBtn = document.getElementById('quickFlipBtn');
-
-      function toggleFlip() {
-        idCardWrap.classList.toggle('flipped');
-      }
-
-      flipToBackBtn.addEventListener('click', toggleFlip);
-      flipToFrontBtn.addEventListener('click', toggleFlip);
-      quickFlipBtn.addEventListener('click', toggleFlip);
-
-      idCardWrap.addEventListener('mousemove', (e) => {
-        const rect = idCardWrap.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width;
-        const y = (e.clientY - rect.top) / rect.height;
-        const rotY = (x - 0.5) * 16;
-        const rotX = (0.5 - y) * 16;
-
-        idCardWrap.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
-        const px = `${(x * 100).toFixed(1)}%`;
-        const py = `${(y * 100).toFixed(1)}%`;
-        holoSheens.forEach((sheen) => {
-          sheen.style.setProperty('--px', px);
-          sheen.style.setProperty('--py', py);
-        });
+    document.querySelectorAll('header .nav button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('header .nav button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('view-' + btn.dataset.tab).classList.add('active');
       });
+    });
+    document.getElementById('goOtpBtn').addEventListener('click', () => {
+      document.querySelector('header .nav button[data-tab="chat"]').click();
+    });
 
-      idCardWrap.addEventListener('mouseleave', () => {
-        idCardWrap.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    function genPw() {
+      const len = Math.min(64, Math.max(8, parseInt(document.getElementById('pwLen').value, 10) || 18));
+      const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*';
+      const arr = new Uint32Array(len);
+      crypto.getRandomValues(arr);
+      document.getElementById('pwOut').textContent = Array.from(arr, n => chars[n % chars.length]).join('');
+    }
+    document.getElementById('genPwBtn').addEventListener('click', genPw);
+    genPw();
+
+    function genUuid() {
+      const id = crypto.randomUUID ? crypto.randomUUID() : ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
+      document.getElementById('uuidOut').textContent = id;
+    }
+    document.getElementById('genUuidBtn').addEventListener('click', genUuid);
+    genUuid();
+
+    document.getElementById('b64EncBtn').addEventListener('click', () => {
+      try {
+        const bytes = new TextEncoder().encode(document.getElementById('b64In').value);
+        let s = ''; bytes.forEach(b => s += String.fromCharCode(b));
+        document.getElementById('b64Out').textContent = btoa(s);
+      } catch (e) { document.getElementById('b64Out').textContent = e.message; }
+    });
+    document.getElementById('b64DecBtn').addEventListener('click', () => {
+      try {
+        const bin = atob(document.getElementById('b64In').value.trim());
+        document.getElementById('b64Out').textContent = new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+      } catch (e) { document.getElementById('b64Out').textContent = 'Invalid Base64'; }
+    });
+
+    const pubFeed = document.getElementById('pubFeed');
+    const pubNick = document.getElementById('pubNick');
+    pubNick.value = localStorage.getItem('pub_nick') || 'Guest';
+    pubNick.addEventListener('input', () => localStorage.setItem('pub_nick', pubNick.value));
+
+    function renderPub(list) {
+      pubFeed.innerHTML = '';
+      list.forEach(m => {
+        const d = document.createElement('div');
+        d.className = 'msg';
+        d.innerHTML = `<div class="msg-meta">${m.sender || m.author || 'Guest'}</div><div class="msg-body">${m.content || m.text || ''}</div>`;
+        pubFeed.appendChild(d);
       });
+      pubFeed.scrollTop = pubFeed.scrollHeight;
+    }
 
-      const portraitUpload = document.getElementById('portraitUpload');
-      const portraitInner = document.getElementById('portraitInner');
-      portraitUpload.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          portraitInner.innerHTML = `<img src="${ev.target.result}" alt="Aakash Singh Rajput portrait" />`;
-        };
-        reader.readAsDataURL(file);
-      });
-
-      /* ======================================================================
-         4. QUOTE CYCLER, SHARE LINK & HANDLE COPY
-         ====================================================================== */
-      const quotes = [
-        '"People live their lives bound by what they accept as correct and true. That is how they define reality."',
-        '"Discipline is choosing between what you want now and what you want most."',
-        '"Growth occurs when one goes beyond one\'s limits. Realizing that is also part of training."',
-        '"Knowledge and awareness are vague, and perhaps better called illusions."'
-      ];
-      let quoteIdx = 0;
-      const quoteText = document.getElementById('quoteText');
-      const quoteNextBtn = document.getElementById('quoteNextBtn');
-
-      quoteNextBtn.addEventListener('click', () => {
-        quoteText.style.opacity = '0';
-        setTimeout(() => {
-          quoteIdx = (quoteIdx + 1) % quotes.length;
-          quoteText.textContent = quotes[quoteIdx];
-          quoteText.style.opacity = '1';
-        }, 180);
-      });
-
-      document.getElementById('shareBtn').addEventListener('click', async () => {
+    async function loadPub() {
+      let localList = JSON.parse(localStorage.getItem('pub_msgs_local') || '[]');
+      if (sb) {
         try {
-          await navigator.clipboard.writeText(window.location.href);
-          showToast('Profile link copied to clipboard');
-        } catch {
-          showToast('Copy failed — use browser address bar');
-        }
-      });
+          const { data } = await sb.from('messages').select('*').eq('kind', 'public').order('id', { ascending: true }).limit(40);
+          if (data && data.length) { renderPub(data); return; }
+        } catch {}
+      }
+      renderPub(localList);
+    }
+    loadPub();
 
-      document.getElementById('copyHandleBtn').addEventListener('click', async () => {
+    document.getElementById('pubForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const text = document.getElementById('pubInput').value.trim();
+      const sender = pubNick.value.trim() || 'Guest';
+      if (!text) return;
+      document.getElementById('pubInput').value = '';
+      const localList = JSON.parse(localStorage.getItem('pub_msgs_local') || '[]');
+      localList.push({ sender, content: text });
+      localStorage.setItem('pub_msgs_local', JSON.stringify(localList.slice(-50)));
+      if (sb) {
+        try { await sb.from('messages').insert({ kind: 'public', room_or_thread: 'general', sender, content: text }); } catch {}
+      }
+      loadPub();
+    });
+
+    let mode = 'reg';
+    let pendingOtp = null;
+    let pendingToken = null;
+    let pendingExpires = 0;
+    let activeUser = JSON.parse(localStorage.getItem('dm_active_user') || 'null');
+
+    const dmUserInp = document.getElementById('dmUser');
+    const otpPanel = document.getElementById('otpPanel');
+    const otpStatus = document.getElementById('otpStatus');
+    const tgOtpBtn = document.getElementById('tgOtpBtn');
+    const otpCodeInput = document.getElementById('otpCodeInput');
+    const authErr = document.getElementById('authErr');
+
+    document.getElementById('modeRegBtn').addEventListener('click', () => {
+      mode = 'reg'; pendingOtp = null; otpPanel.classList.add('hidden');
+      dmUserInp.classList.remove('hidden');
+      document.getElementById('modeRegBtn').classList.add('active');
+      document.getElementById('modeLoginBtn').classList.remove('active');
+      document.getElementById('authSubmit').textContent = 'Get Telegram OTP';
+    });
+    document.getElementById('modeLoginBtn').addEventListener('click', () => {
+      mode = 'login'; pendingOtp = null; otpPanel.classList.add('hidden');
+      dmUserInp.classList.add('hidden');
+      document.getElementById('modeLoginBtn').classList.add('active');
+      document.getElementById('modeRegBtn').classList.remove('active');
+      document.getElementById('authSubmit').textContent = 'Login';
+    });
+
+    function showDmSession(u) {
+      activeUser = u;
+      localStorage.setItem('dm_active_user', JSON.stringify(u));
+      document.getElementById('authBox').classList.add('hidden');
+      document.getElementById('dmChatBox').classList.remove('hidden');
+      document.getElementById('meLabel').textContent = '@' + u.username;
+      loadDmFeed();
+    }
+
+    if (activeUser) showDmSession(activeUser);
+
+    document.getElementById('dmLogoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('dm_active_user');
+      activeUser = null;
+      document.getElementById('dmChatBox').classList.add('hidden');
+      document.getElementById('authBox').classList.remove('hidden');
+    });
+
+    document.getElementById('dmAuthForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      authErr.textContent = '';
+      const phone = document.getElementById('dmPhone').value.replace(/\D/g, '');
+      const pass = document.getElementById('dmPass').value;
+      if (phone.length < 7 || pass.length < 4) { authErr.textContent = 'Enter valid phone and password (4+ chars).'; return; }
+      const users = JSON.parse(localStorage.getItem('dm_users_local') || '[]');
+
+      if (mode === 'login') {
+        const found = users.find(u => u.phone === phone && u.pass === pass);
+        if (!found) { authErr.textContent = 'Account not found or wrong password.'; return; }
+        showDmSession(found);
+        return;
+      }
+
+      const username = (dmUserInp.value || '').trim().toLowerCase().replace(/^@+/, '').replace(/[^a-z0-9_]/g, '');
+      if (username.length < 3) { authErr.textContent = 'Choose a username (3+ chars).'; return; }
+
+      if (!pendingOtp) {
+        pendingOtp = String(Math.floor(100000 + Math.random() * 900000));
+        pendingToken = 't_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        pendingExpires = Date.now() + 180000;
+        if (sb) {
+          try {
+            await sb.from('otp_requests').upsert({
+              token: pendingToken,
+              phone,
+              username,
+              otp_code: pendingOtp,
+              expires_at: new Date(pendingExpires).toISOString(),
+              used: false
+            });
+          } catch {}
+        }
+        tgOtpBtn.href = `https://t.me/${BOT_USERNAME}?start=otp_${pendingToken}`;
+        otpStatus.textContent = `Tap button below, press Start in @${BOT_USERNAME}, and enter the 6-digit OTP.`;
+        otpPanel.classList.remove('hidden');
+        document.getElementById('authSubmit').textContent = 'Verify OTP & Create';
+        return;
+      }
+
+      if (Date.now() > pendingExpires) { authErr.textContent = 'OTP expired. Resubmit to request a new one.'; pendingOtp = null; return; }
+      if (otpCodeInput.value.trim() !== pendingOtp) { authErr.textContent = 'Wrong 6-digit OTP.'; return; }
+
+      const newUser = { username, phone, pass, otpVerified: true };
+      users.push(newUser);
+      localStorage.setItem('dm_users_local', JSON.stringify(users));
+      if (sb) {
         try {
-          await navigator.clipboard.writeText('@therajputaakash');
-          showToast('@therajputaakash copied');
-        } catch {
-          showToast('@therajputaakash');
-        }
-      });
-
-      /* ======================================================================
-         5. TYPEWRITER SUBTITLE
-         ====================================================================== */
-      const phrases = [
-        'Tech & Networking // Digital Projects // Personal Mastery',
-        'Custom proxy configs, tunneling setups & Blood Network.',
-        'Discipline, meditation, strategy & continuous growth.'
-      ];
-      const typewriterEl = document.getElementById('typewriterText');
-      let phraseIdx = 0;
-      let charIdx = 0;
-      let deleting = false;
-
-      function tickTypewriter() {
-        const current = phrases[phraseIdx];
-        if (!deleting) {
-          charIdx++;
-          typewriterEl.textContent = current.slice(0, charIdx);
-          if (charIdx === current.length) {
-            deleting = true;
-            setTimeout(tickTypewriter, 1900);
-            return;
-          }
-          setTimeout(tickTypewriter, 42);
-        } else {
-          charIdx--;
-          typewriterEl.textContent = current.slice(0, charIdx);
-          if (charIdx === 0) {
-            deleting = false;
-            phraseIdx = (phraseIdx + 1) % phrases.length;
-            setTimeout(tickTypewriter, 350);
-            return;
-          }
-          setTimeout(tickTypewriter, 24);
-        }
+          await sb.from('users').insert({ username, phone, password_note: pass, otp_verified: true });
+          await sb.from('otp_requests').update({ used: true }).eq('token', pendingToken);
+        } catch {}
       }
-      tickTypewriter();
+      pendingOtp = null;
+      otpPanel.classList.add('hidden');
+      showDmSession(newUser);
+    });
 
-      /* ======================================================================
-         6. FULL-VIEWPORT CANVAS: BLOOD MOON, CROW VORTEX & EMBERS
-         ====================================================================== */
-      const canvas = document.getElementById('vortexCanvas');
-      const ctx = canvas.getContext('2d');
-      const vortexToggleBtn = document.getElementById('vortexToggleBtn');
-      let vortexEnabled = true;
-
-      vortexToggleBtn.addEventListener('click', () => {
-        vortexEnabled = !vortexEnabled;
-        vortexToggleBtn.textContent = vortexEnabled ? 'VORTEX: ON' : 'VORTEX: OFF';
-        vortexToggleBtn.classList.toggle('active-state', vortexEnabled);
-        if (!vortexEnabled) ctx.clearRect(0, 0, canvas.width, canvas.height);
-      });
-
-      let width = 0;
-      let height = 0;
-      function resizeCanvas() {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      }
-      resizeCanvas();
-      window.addEventListener('resize', resizeCanvas);
-
-      const embers = Array.from({ length: 42 }, () => ({
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        r: Math.random() * 2 + 0.8,
-        vy: -(Math.random() * 0.65 + 0.25),
-        vx: (Math.random() - 0.5) * 0.45,
-        alpha: Math.random() * 0.65 + 0.2
-      }));
-
-      const crows = Array.from({ length: 14 }, (_, i) => ({
-        angle: (Math.PI * 2 * i) / 14,
-        radius: 90 + Math.random() * 190,
-        speed: 0.004 + Math.random() * 0.006,
-        size: 7 + Math.random() * 6,
-        flapOffset: Math.random() * Math.PI * 2
-      }));
-
-      let frame = 0;
-      function drawCrow(cx, cy, size, flap) {
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.beginPath();
-        ctx.moveTo(-size, flap * size * 0.45);
-        ctx.quadraticCurveTo(-size * 0.4, -size * 0.5, 0, 0);
-        ctx.quadraticCurveTo(size * 0.4, -size * 0.5, size, flap * size * 0.45);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      function renderCanvas() {
-        requestAnimationFrame(renderCanvas);
-        if (!vortexEnabled) return;
-
-        frame += 0.05;
-        ctx.clearRect(0, 0, width, height);
-
-        const t = themes[currentThemeIdx];
-        const moonX = width * 0.18;
-        const moonY = height * 0.26;
-        const moonR = Math.min(width, height) * 0.14;
-
-        const grad = ctx.createRadialGradient(moonX, moonY, moonR * 0.15, moonX, moonY, moonR * 2.1);
-        grad.addColorStop(0, t.moon);
-        grad.addColorStop(0.5, 'rgba(239, 68, 68, 0.05)');
-        grad.addColorStop(1, 'transparent');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(moonX, moonY, moonR * 2.1, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = t.moon;
-        ctx.beginPath();
-        ctx.arc(moonX, moonY, moonR * 0.72, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.strokeStyle = t.id === 'editorial-light' ? 'rgba(15, 23, 42, 0.28)' : 'rgba(255, 255, 255, 0.26)';
-        ctx.lineWidth = 1.6;
-        for (const c of crows) {
-          c.angle += c.speed;
-          const x = moonX + Math.cos(c.angle) * c.radius;
-          const y = moonY + Math.sin(c.angle) * (c.radius * 0.55);
-          const flap = Math.sin(frame * 2.4 + c.flapOffset);
-          drawCrow(x, y, c.size, flap);
-        }
-
-        ctx.fillStyle = t.accent;
-        for (const e of embers) {
-          e.y += e.vy;
-          e.x += e.vx + Math.sin(frame + e.y * 0.01) * 0.2;
-          if (e.y < -10) {
-            e.y = height + 10;
-            e.x = Math.random() * width;
-          }
-          ctx.globalAlpha = e.alpha;
-          ctx.beginPath();
-          ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.globalAlpha = 1;
-      }
-
-      renderCanvas();
-    })();
-  </script>
-</body>
-</html>
+    async function loadDmFeed() {
+      const dmFeed = document.getElementById('dmFeed');
+      dmFeed.innerHTML = '';
+      const localDms = JSON.parse(localStorage.getItem('dm_msgs_local') || '[]');
+      const mine = localDms.filter(m => m.from === activeUser.username || m.to === activeUser.username);
+      mine.forEach(m => {
+        const d = document.createElement('div');
+        d.className = 'msg';
+        d.innerHTML = `<div class="msg-meta">@${m.from} →
