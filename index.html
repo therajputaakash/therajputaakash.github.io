@@ -3415,7 +3415,7 @@
         bottom: 10px;
         z-index: 75;
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(3, 1fr);
         gap: 6px;
         padding: 6px;
         border-radius: 18px;
@@ -3564,6 +3564,93 @@
       .back-top-btn { bottom: 78px; left: 14px; }
     }
 
+
+    /* ========================================================================
+       23. MEDIA EMBED, IMAGE COMPRESSOR & FOCUS TIMER STYLES
+       ======================================================================== */
+    .yt-embed-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background: #06050c;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+    }
+    .yt-embed-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .timer-display {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(2rem, 4.5vw, 2.8rem);
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.08em;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--surface-code);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-cyan);
+      text-shadow: 0 0 18px rgba(56, 189, 248, 0.3);
+    }
+    .img-comp-preview {
+      max-width: 100%;
+      max-height: 180px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      object-fit: contain;
+      display: none;
+      margin: 0 auto;
+    }
+
+
+    /* ========================================================================
+       24. CLEAN 3-TAB PERSONAL DM SIDEBAR DOCK
+       ======================================================================== */
+    .dm-side-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      padding: 4px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+    }
+    .dm-side-tab {
+      cursor: pointer;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 7px 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .dm-side-tab:hover { color: var(--text-primary); }
+    .dm-side-tab.active {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #ffffff;
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+    .dm-side-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
   </style>
 </head>
 <body>
@@ -3600,7 +3687,6 @@
       <nav id="navDock" class="nav-dock" aria-label="Primary Navigation">
         <div id="navIndicator" class="nav-indicator" aria-hidden="true"></div>
         <button class="ctrl-btn nav-btn nav-active" data-view="profile" type="button">PROFILE</button>
-        <button class="ctrl-btn nav-btn" data-view="tools" type="button">TOOLS &amp; CYBER</button>
         <button class="ctrl-btn nav-btn" data-view="chat" type="button">CHAT</button>
         <button class="ctrl-btn nav-btn" data-view="owner" type="button">OWNER</button>
       </nav>
@@ -3866,291 +3952,6 @@
     </div>
 
     <!-- ====================================================================
-         VIEW 2: UNIFIED CYBER & UTILITY TOOLS LAB (18 TOOLS)
-         ==================================================================== -->
-    <div id="view-tools" class="page-view">
-      <section class="hero-banner">
-        <div>
-          <div class="eyebrow-tag">100% CLIENT-SIDE // CYBER, CRYPTO, DEV &amp; NETWORK SUITE</div>
-          <h1>WeDark Cyber &amp; Utility Lab</h1>
-          <p>All 18 cyber, cryptography, networking, and developer tools unified in one local workspace — zero data leaves your browser.</p>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px;min-width:260px;flex:1;max-width:480px;">
-          <input id="toolSearchInput" type="text" placeholder="Search 18 tools (e.g. password, subnet, qr, regex, chmod)..." autocomplete="off" />
-          <div class="control-row" id="toolCatTabs">
-            <button class="ctrl-btn nav-active tool-cat-btn" data-cat="all" type="button">ALL (18)</button>
-            <button class="ctrl-btn tool-cat-btn" data-cat="cyber" type="button">CYBER &amp; CRYPTO</button>
-            <button class="ctrl-btn tool-cat-btn" data-cat="net" type="button">NETWORK &amp; SYS</button>
-            <button class="ctrl-btn tool-cat-btn" data-cat="dev" type="button">DEV &amp; WEB</button>
-          </div>
-        </div>
-      </section>
-
-      <div id="unifiedToolsGrid" class="tools-grid">
-        <section id="password" data-cat="cyber" class="tool-card">
-          <div class="tool-head"><div><div class="tool-kicker">01 // CRYPTOGRAPHY</div><h2>Password Forge</h2></div><span class="tool-badge">CSPRNG</span></div>
-          <p class="tool-desc">Uses <code>crypto.getRandomValues()</code> to generate high-entropy credentials.</p>
-          <div class="control-row">
-            <label class="chk-label">Length: <input id="pwLen" type="number" value="20" min="8" max="64" style="width:74px;" /></label>
-            <label class="chk-label"><input id="pwUpper" type="checkbox" checked /> A-Z</label>
-            <label class="chk-label"><input id="pwNum" type="checkbox" checked /> 0-9</label>
-            <label class="chk-label"><input id="pwSym" type="checkbox" checked /> !@#$</label>
-          </div>
-          <div class="control-row">
-            <button id="genPwBtn" class="ctrl-btn primary-cta" type="button">GENERATE</button>
-            <button id="copyPwBtn" class="ctrl-btn" type="button">COPY</button>
-          </div>
-          <div id="pwOut" class="output-box"></div>
-          <div class="strength-bar-wrap">
-            <span id="pwEntropyLabel">ENTROPY: -- bits</span>
-            <div class="strength-track"><div id="pwStrengthFill" class="strength-fill"></div></div>
-          </div>
-        </section>
-
-        <section id="encoder" data-cat="cyber" class="tool-card">
-          <div class="tool-head"><div><div class="tool-kicker">02 // PAYLOAD UTILITY</div><h2>Base64 / Hex / URL Codec</h2></div><span class="tool-badge">UTF-8 SAFE</span></div>
-          <textarea id="codecIn" placeholder="Paste text, config string, or encoded payload..."></textarea>
-          <div class="control-row">
-            <select id="codecMode" style="width:auto;"><option value="b64">Base64</option><option value="hex">Hex</option><option value="url">URL Encode</option></select>
-            <button id="encBtn" class="ctrl-btn primary-cta" type="button">ENCODE</button>
-            <button id="decBtn" class="ctrl-btn" type="button">DECODE</button>
-            <button id="copyCodecBtn" class="ctrl-btn" type="button">COPY</button>
-          </div>
-          <div id="codecOut" class="output-box">Output appears here...</div>
-        </section>
-
-        <section id="hasher" data-cat="cyber" class="tool-card">
-          <div class="tool-head"><div><div class="tool-kicker">03 // INTEGRITY CHECK</div><h2>SHA-256 / SHA-512 Hasher</h2></div><span class="tool-badge">WEB CRYPTO</span></div>
-          <textarea id="hashIn" placeholder="Enter text to compute local cryptographic digest..."></textarea>
-          <div class="control-row">
-            <select id="hashAlgo" style="width:auto;"><option value="SHA-256">SHA-256</option><option value="SHA-384">SHA-384</option><option value="SHA-512">SHA-512</option></select>
-            <button id="hashBtn" class="ctrl-btn primary-cta" type="button">COMPUTE HASH</button>
-            <button id="copyHashBtn" class="ctrl-btn" type="button">COPY</button>
-          </div>
-          <div id="hashOut" class="output-box">Digest appears here...</div>
-        </section>
-
-        <section id="uuid" data-cat="cyber" class="tool-card">
-          <div class="tool-head"><div><div class="tool-kicker">04 // PROXY &amp; CONFIG IDs</div><h2>UUID v4 Forge</h2></div><span class="tool-badge">RFC 4122</span></div>
-          <p class="tool-desc">Generate cryptographically random UUIDs for VMess/VLESS configs, tunnels, and API keys.</p>
-          <div class="control-row">
-            <label class="chk-label">Count: <input id="uuidCount" type="number" value="1" min="1" max="20" style="width:72px;" /></label>
-            <button id="uuidBtn" class="ctrl-btn primary-cta" type="button">GENERATE UUID</button>
-            <button id="copyUuidBtn" class="ctrl-btn" type="button">COPY</button>
-          </div>
-          <div id="uuidOut" class="output-box"></div>
-        </section>
-
-        <section id="subnet" data-cat="net" class="tool-card">
-          <div class="tool-head"><div><div class="tool-kicker">05 // NETWORKING</div><h2>IPv4 CIDR / Subnet Calculator</h2></div><span class="tool-badge">IPV4</span></div>
-          <div class="control-row">
-            <input id="cidrInput" type="text" value="192.168.1.10/24" placeholder="e.g. 10.0.0.1/24" style="flex:1;" />
-            <button id="calcSubnetBtn" class="ctrl-btn primary-cta" type="button">CALCULATE</button>
-          </div>
-          <div class="mini-grid">
-            <div class="mini-tile"><div class="mini-label">NETWORK ADDRESS</div><div id="subNet" class="mini-val"></div></div>
-            <div class="mini-tile"><div class="mini-label">BROADCAST ADDRESS</div><div id="subBcast" class="mini-val"></div></div>
-            <div class="mini-tile"><div class="mini-label">SUBNET MASK</div><div id="subMask" class="mini-val"></div></div>
-            <div class="mini-tile"><div class="mini-label">USABLE HOSTS</div><div id="subHosts" class="mini-val"></div></div>
-            <div class="mini-tile" style="grid-column: 1 / -1;"><div class="mini-label">USABLE HOST RANGE</div><div id="subRange" class="mini-val"></div></div>
-          </div>
-        </section>
-
-        <section id="jwt" data-cat="cyber" class="tool-card">
-          <div class="tool-head"><div><div class="tool-kicker">06 // TOKEN INSPECTOR</div><h2>JWT Decoder</h2></div><span class="tool-badge">LOCAL ONLY</span></div>
-          <textarea id="jwtIn" placeholder="Paste a JWT token (header.payload.signature)..."></textarea>
-          <div class="control-row">
-            <button id="decodeJwtBtn" class="ctrl-btn primary-cta" type="button">DECODE JWT</button>
-            <button id="copyJwtBtn" class="ctrl-btn" type="button">COPY DECODED</button>
-          </div>
-          <div id="jwtOut" class="output-box">Decoded Header &amp; Payload appear here...</div>
-        </section>
-
-        <section id="json" data-cat="dev" class="tool-card full-span">
-          <div class="tool-head"><div><div class="tool-kicker">07 // CONFIG &amp; PAYLOAD LAB</div><h2>JSON Formatter &amp; Validator</h2></div><span class="tool-badge">BEAUTIFY / MINIFY</span></div>
-          <textarea id="jsonIn" placeholder='Paste raw JSON config here, e.g. {"protocol":"vmess","port":443,"tls":true}'></textarea>
-          <div class="control-row">
-            <button id="jsonBeautifyBtn" class="ctrl-btn primary-cta" type="button">BEAUTIFY (2 SPACES)</button>
-            <button id="jsonMinifyBtn" class="ctrl-btn" type="button">MINIFY</button>
-            <button id="copyJsonBtn" class="ctrl-btn" type="button">COPY OUTPUT</button>
-          </div>
-          <div id="jsonOut" class="output-box">Formatted JSON appears here...</div>
-        </section>
-
-        <!-- 8. QR CODE GENERATOR -->
-        <section id="qr-gen" data-cat="dev" class="tool-card">
-          <div class="tool-head"><div><div class="tool-kicker">08 // INSTANT SHARE</div><h2>QR Code Generator</h2></div><span class="tool-badge">SCANNABLE</span></div>
-          <input id="qrInput" type="text" value="https://t.me/therajputaakash" placeholder="Enter URL, Telegram handle, or config text..." />
-          <div class="control-row">
-            <button id="genQrBtn" class="ctrl-btn primary-cta" type="button">GENERATE QR</button>
-            <a id="downloadQrBtn" class="ctrl-btn" href="#" download="wedark-qr.png">OPEN / SAVE</a>
-          </div>
-          <div class="qr-img-stage">
-            <img id="qrImg" alt="Generated QR Code" />
-          </div>
-        </section>
-
-        <!-- 9. BINARY & MORSE CONVERTER -->
-        <section id="bin-morse" data-cat="cyber" class="tool-card">
-          <div class="tool-head"><div><div class="tool-kicker">09 // SIGNAL ENCODING</div><h2>Binary &amp; Morse Converter</h2></div><span class="tool-badge">TEXT / 01 / MORSE</span></div>
-          <textarea id="sigIn" placeholder="Type text to convert to Binary or Morse code...">WEDARK</textarea>
-          <div class="control-row">
-            <button id="toBinBtn" class="ctrl-btn primary-cta" type="button">TO BINARY</button>
-            <button id="fromBinBtn" class="ctrl-btn" type="button">FROM BINARY</button>
-            <button id="toMorseBtn" class="ctrl-btn" type="button">TO MORSE</button>
-            <button id="copySigBtn" class="ctrl-btn" type="button">COPY</button>
-          </div>
-          <div id="sigOut" class="output-box">Signal output appears here...</div>
-        </section>
-
-<section id="html-styler" data-cat="dev" class="tool-card">
-          <div class="tool-head"><div><div class="tool-kicker">01 // UI &amp; TUNNEL MESSAGES</div><h2>HTML &amp; Banner Styler</h2></div><span class="tool-badge">LIVE PREVIEW</span></div>
-          <input id="htmlText" type="text" value="CONNECTED // WEDARK NETWORK (@therajputaakash)" />
-          <div class="control-row">
-            <label class="chk-label">Color: <input id="htmlColor" type="color" value="#ef4444" /></label>
-            <label class="chk-label">Size: <input id="htmlSize" type="number" value="18" min="10" max="42" style="width:68px;" /> px</label>
-            <label class="chk-label"><input id="htmlBold" type="checkbox" checked /> Bold</label>
-            <label class="chk-label"><input id="htmlItalic" type="checkbox" /> Italic</label>
-            <label class="chk-label"><input id="htmlGlow" type="checkbox" checked /> Glow</label>
-          </div>
-          <div id="htmlPreview" class="preview-stage"></div>
-          <div class="control-row"><button id="copyHtmlBtn" class="ctrl-btn primary-cta" type="button">COPY HTML TAG</button></div>
-          <div id="htmlCodeOut" class="output-box"></div>
-        </section>
-
-        <section id="url-parser" data-cat="net" class="tool-card">
-          <div class="tool-head"><div><div class="tool-kicker">02 // WEB &amp; PROXY LINKS</div><h2>URL &amp; Query Parser</h2></div><span class="tool-badge">WHATWG URL</span></div>
-          <div class="control-row">
-            <input id="urlIn" type="text" value="https://example.com:443/vless/connect?security=tls&sni=cdn.example.com#WeDarkNetwork" style="flex:1;" />
-            <button id="parseUrlBtn" class="ctrl-btn primary-cta" type="button">PARSE</button>
-          </div>
-          <div class="mini-grid">
-            <div class="mini-tile"><div class="mini-label">PROTOCOL</div><div id="uProto" class="mini-val"></div></div>
-            <div class="mini-tile"><div class="mini-label">HOST / PORT</div><div id="uHost" class="mini-val"></div></div>
-            <div class="mini-tile"><div class="mini-label">PATHNAME</div><div id="uPath" class="mini-val"></div></div>
-            <div class="mini-tile"><div class="mini-label">HASH / TAG</div><div id="uHash" class="mini-val"></div></div>
-          </div>
-          <div id="uParamsOut" class="output-box"></div>
-        </section>
-
-        <section id="regex" data-cat="dev" class="tool-card">
-          <div class="tool-head"><div><div class="tool-kicker">03 // PATTERN MATCHING</div><h2>Regex Tester</h2></div><span id="regexCountBadge" class="tool-badge">0 MATCHES</span></div>
-          <div class="control-row">
-            <input id="regexPattern" type="text" value="\b\d{1,3}(?:\.\d{1,3}){3}\b" style="flex:1;" />
-            <input id="regexFlags" type="text" value="g" style="width:72px;" />
-          </div>
-          <textarea id="regexText">Server nodes: 192.168.1.10, 10.0.0.1 and fallback 172.16.0.254 online.</textarea>
-          <div id="regexHighlightBox" class="output-box" style="color: var(--text-secondary);"></div>
-        </section>
-
-        <section id="timestamp" data-cat="dev" class="tool-card">
-          <div class="tool-head"><div><div class="tool-kicker">04 // TIME &amp; LOGS</div><h2>Timestamp &amp; IST Converter</h2></div><span id="liveEpochBadge" class="tool-badge">EPOCH: --</span></div>
-          <div class="control-row">
-            <input id="epochIn" type="text" placeholder="Unix epoch (seconds or ms)" style="flex:1;" />
-            <button id="epochToDateBtn" class="ctrl-btn primary-cta" type="button">TO DATE</button>
-            <button id="nowEpochBtn" class="ctrl-btn" type="button">USE NOW</button>
-          </div>
-          <div class="control-row">
-            <input id="dateIn" type="datetime-local" style="flex:1;" />
-            <button id="dateToEpochBtn" class="ctrl-btn" type="button">TO EPOCH</button>
-          </div>
-          <div id="tsOut" class="output-box"></div>
-        </section>
-
-        <section id="text-lab" data-cat="dev" class="tool-card">
-          <div class="tool-head"><div><div class="tool-kicker">05 // STRING &amp; LIST LAB</div><h2>Text &amp; Line Utility</h2></div><span class="tool-badge">UTF-8 BYTES</span></div>
-          <textarea id="textLabIn">alpha
-gamma
-beta
-alpha</textarea>
-          <div class="mini-grid cols-4">
-            <div class="mini-tile"><div class="mini-label">CHARS</div><div id="stChars" class="mini-val">0</div></div>
-            <div class="mini-tile"><div class="mini-label">WORDS</div><div id="stWords" class="mini-val">0</div></div>
-            <div class="mini-tile"><div class="mini-label">LINES</div><div id="stLines" class="mini-val">0</div></div>
-            <div class="mini-tile"><div class="mini-label">BYTES</div><div id="stBytes" class="mini-val">0</div></div>
-          </div>
-          <div class="control-row">
-            <button class="ctrl-btn" type="button" data-tx="upper">UPPER</button>
-            <button class="ctrl-btn" type="button" data-tx="lower">lower</button>
-            <button class="ctrl-btn" type="button" data-tx="sort">SORT A-Z</button>
-            <button class="ctrl-btn" type="button" data-tx="dedupe">DEDUPE</button>
-            <button class="ctrl-btn" type="button" data-tx="trim">TRIM EMPTY</button>
-            <button class="ctrl-btn" type="button" data-tx="reverse">REVERSE</button>
-            <button id="copyTextLabBtn" class="ctrl-btn primary-cta" type="button">COPY</button>
-          </div>
-        </section>
-
-        <section id="color-studio" data-cat="dev" class="tool-card">
-          <div class="tool-head"><div><div class="tool-kicker">06 // DESIGN TOKENS</div><h2>Color &amp; Gradient Studio</h2></div><span id="contrastBadge" class="tool-badge">CONTRAST: --</span></div>
-          <div class="control-row">
-            <label class="chk-label">Color 1: <input id="col1" type="color" value="#ef4444" /></label>
-            <label class="chk-label">Color 2: <input id="col2" type="color" value="#f59e0b" /></label>
-            <label class="chk-label">Angle: <input id="gradAngle" type="number" value="135" min="0" max="360" style="width:72px;" />&deg;</label>
-            <button id="copyGradBtn" class="ctrl-btn primary-cta" type="button">COPY CSS</button>
-          </div>
-          <div id="gradPreview" class="gradient-bar"></div>
-          <div id="colorOut" class="output-box"></div>
-        </section>
-
-        <section id="client-info" data-cat="net" class="tool-card full-span">
-          <div class="tool-head">
-            <div><div class="tool-kicker">07 // ENVIRONMENT TELEMETRY</div><h2>Browser &amp; Client Inspector</h2></div>
-            <div class="control-row">
-              <button id="refreshClientBtn" class="ctrl-btn" type="button">REFRESH</button>
-              <button id="copyClientBtn" class="ctrl-btn primary-cta" type="button">COPY JSON REPORT</button>
-            </div>
-          </div>
-          <div id="clientGrid" class="mini-grid cols-4"></div>
-        </section>
-
-        <!-- 8. DATA & BANDWIDTH CONVERTER -->
-        <section id="data-conv" data-cat="net" class="tool-card">
-          <div class="tool-head"><div><div class="tool-kicker">08 // NETWORKING MATH</div><h2>Data &amp; Speed Converter</h2></div><span class="tool-badge">BYTES / MBPS</span></div>
-          <div class="control-row">
-            <input id="dataVal" type="number" value="100" min="0" style="width:120px;" />
-            <select id="dataUnit" style="flex:1;">
-              <option value="MB">Megabytes (MB)</option>
-              <option value="GB">Gigabytes (GB)</option>
-              <option value="KB">Kilobytes (KB)</option>
-              <option value="B">Bytes (B)</option>
-              <option value="Mbps">Megabits/s (Mbps)</option>
-            </select>
-          </div>
-          <div id="dataOut" class="output-box"></div>
-        </section>
-
-        <!-- 9. LINUX CHMOD CALCULATOR -->
-        <section id="chmod-calc" data-cat="net" class="tool-card">
-          <div class="tool-head"><div><div class="tool-kicker">09 // SERVER PERMISSIONS</div><h2>Linux Chmod Calculator</h2></div><span class="tool-badge">OCTAL &amp; SYMBOLIC</span></div>
-          <div class="mini-grid" style="grid-template-columns: repeat(3, 1fr);">
-            <div class="mini-tile">
-              <div class="mini-label">OWNER</div>
-              <label class="chk-label"><input type="checkbox" class="chm" data-role="u" data-val="4" checked /> Read</label><br/>
-              <label class="chk-label"><input type="checkbox" class="chm" data-role="u" data-val="2" checked /> Write</label><br/>
-              <label class="chk-label"><input type="checkbox" class="chm" data-role="u" data-val="1" checked /> Exec</label>
-            </div>
-            <div class="mini-tile">
-              <div class="mini-label">GROUP</div>
-              <label class="chk-label"><input type="checkbox" class="chm" data-role="g" data-val="4" checked /> Read</label><br/>
-              <label class="chk-label"><input type="checkbox" class="chm" data-role="g" data-val="2" /> Write</label><br/>
-              <label class="chk-label"><input type="checkbox" class="chm" data-role="g" data-val="1" checked /> Exec</label>
-            </div>
-            <div class="mini-tile">
-              <div class="mini-label">PUBLIC</div>
-              <label class="chk-label"><input type="checkbox" class="chm" data-role="o" data-val="4" checked /> Read</label><br/>
-              <label class="chk-label"><input type="checkbox" class="chm" data-role="o" data-val="2" /> Write</label><br/>
-              <label class="chk-label"><input type="checkbox" class="chm" data-role="o" data-val="1" checked /> Exec</label>
-            </div>
-          </div>
-          <div class="control-row">
-            <div id="chmodOut" class="output-box" style="flex:1;">chmod 755 file.sh  (-rwxr-xr-x)</div>
-            <button id="copyChmodBtn" class="ctrl-btn primary-cta" type="button">COPY</button>
-          </div>
-        </section>
-      </div>
-    </div>
-
-    <!-- ====================================================================
          VIEW 4: PUBLIC CONVERSATION TAB (OPEN CHAT ROOM)
          ==================================================================== -->
     <div id="view-chat" class="page-view">
@@ -4368,7 +4169,7 @@ alpha</textarea>
           <aside class="chat-sidebar">
             <div class="dm-user-card">
               <div>
-                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span id="dmMyHandle" style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:0.82rem;color:var(--accent-cyan);">@user</span><span class="verified-badge">OTP VERIFIED</span></div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span id="dmMyHandle" style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:0.82rem;color:var(--accent-cyan);">@user</span><span class="verified-badge">VERIFIED</span></div>
                 <div id="dmMyPhone" style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--text-muted);">+91 ••••••••</div>
               </div>
               <div style="display:flex;gap:5px;">
@@ -4377,43 +4178,51 @@ alpha</textarea>
               </div>
             </div>
 
-            <div>
-              <div class="mini-label" style="margin-bottom:6px;">SEARCH ANY USERNAME</div>
-              <input id="dmUserSearch" type="text" placeholder="Search @username..." autocomplete="off" />
+            <!-- CLEAN 3-TAB SIDEBAR DOCK -->
+            <div class="dm-side-tabs" role="tablist">
+              <button class="dm-side-tab active" data-dm-tab="chats" type="button">&#128172; CHATS</button>
+              <button class="dm-side-tab" data-dm-tab="rooms" type="button">&#128274; ROOMS</button>
+              <button class="dm-side-tab" data-dm-tab="friends" type="button">&#129309; FRIENDS <span id="friendPendingBadge" class="friend-badge-cnt dm-hidden">0</span></button>
             </div>
 
-            <div class="room-create-box">
-              <div class="mini-label">CREATE PRIVATE ROOM &amp; INVITE LINK</div>
-              <div class="control-row">
-                <input id="createRoomNameInput" type="text" maxlength="24" placeholder="Room name (e.g. Squad HQ)" style="flex:1;padding:7px 10px;font-size:0.74rem;" />
-                <button id="createRoomBtn" class="ctrl-btn primary-cta" type="button" style="padding:7px 11px;font-size:0.68rem;">+ CREATE</button>
+            <!-- TAB 1: DIRECT CHATS -->
+            <div id="dmPaneChats" class="dm-side-pane">
+              <div>
+                <div class="mini-label" style="margin-bottom:6px;">START OR SEARCH CHAT</div>
+                <input id="dmUserSearch" type="text" placeholder="Type @username to chat..." autocomplete="off" />
               </div>
-              <div class="control-row">
-                <input id="joinRoomCodeInput" type="text" placeholder="Paste room code or link..." style="flex:1;padding:7px 10px;font-size:0.74rem;" />
-                <button id="joinRoomCodeBtn" class="ctrl-btn" type="button" style="padding:7px 11px;font-size:0.68rem;">JOIN</button>
+              <div id="dmUserList" class="dm-user-list" style="max-height:340px;"></div>
+            </div>
+
+            <!-- TAB 2: PRIVATE ROOMS -->
+            <div id="dmPaneRooms" class="dm-side-pane dm-hidden">
+              <div class="room-create-box">
+                <div class="mini-label">CREATE OR JOIN PRIVATE ROOM</div>
+                <div class="control-row">
+                  <input id="createRoomNameInput" type="text" maxlength="24" placeholder="Room name (e.g. Squad HQ)" style="flex:1;padding:7px 10px;font-size:0.74rem;" />
+                  <button id="createRoomBtn" class="ctrl-btn primary-cta" type="button" style="padding:7px 11px;font-size:0.68rem;">+ CREATE</button>
+                </div>
+                <div class="control-row">
+                  <input id="joinRoomCodeInput" type="text" placeholder="Paste room code or link..." style="flex:1;padding:7px 10px;font-size:0.74rem;" />
+                  <button id="joinRoomCodeBtn" class="ctrl-btn" type="button" style="padding:7px 11px;font-size:0.68rem;">JOIN</button>
+                </div>
+              </div>
+              <div>
+                <div class="mini-label" style="margin-bottom:6px;">MY PRIVATE ROOMS</div>
+                <div id="dmRoomList" class="dm-user-list" style="max-height:240px;"></div>
               </div>
             </div>
 
-            <div class="friend-box">
-              <div style="display:flex;align-items:center;justify-content:space-between;">
-                <span class="mini-label">&#129309; FRIEND REQUESTS &amp; FRIENDS</span>
-                <span id="friendPendingBadge" class="friend-badge-cnt dm-hidden">0</span>
+            <!-- TAB 3: FRIENDS -->
+            <div id="dmPaneFriends" class="dm-side-pane dm-hidden">
+              <div class="friend-box">
+                <div class="mini-label">ADD FRIEND BY USERNAME</div>
+                <div class="control-row">
+                  <input id="friendAddInput" type="text" placeholder="Enter @username..." style="flex:1;padding:6px 9px;font-size:0.72rem;" autocomplete="off" />
+                  <button id="friendSendReqBtn" class="ctrl-btn primary-cta" type="button" style="padding:6px 10px;font-size:0.66rem;">+ ADD</button>
+                </div>
               </div>
-              <div class="control-row">
-                <input id="friendAddInput" type="text" placeholder="Add friend @username..." style="flex:1;padding:6px 9px;font-size:0.72rem;" autocomplete="off" />
-                <button id="friendSendReqBtn" class="ctrl-btn primary-cta" type="button" style="padding:6px 10px;font-size:0.66rem;">+ ADD</button>
-              </div>
-              <div id="friendReqList" class="friend-req-list"></div>
-            </div>
-
-            <div>
-              <div class="mini-label" style="margin-bottom:6px;">MY PRIVATE ROOMS</div>
-              <div id="dmRoomList" class="dm-user-list" style="max-height:140px;"></div>
-            </div>
-
-            <div>
-              <div class="mini-label" style="margin-bottom:6px;">PEOPLE &amp; DIRECT CHATS</div>
-              <div id="dmUserList" class="dm-user-list" style="max-height:190px;"></div>
+              <div id="friendReqList" class="friend-req-list" style="max-height:280px;"></div>
             </div>
           </aside>
 
@@ -5124,7 +4933,6 @@ alpha</textarea>
   <!-- MOBILE BOTTOM NAVIGATION DOCK -->
   <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Mobile Navigation">
     <button class="mob-nav-btn nav-active" data-view="profile" type="button"><span>&#128100;</span><span>Profile</span></button>
-    <button class="mob-nav-btn" data-view="tools" type="button"><span>&#128736;</span><span>Tools</span></button>
     <button class="mob-nav-btn" data-view="chat" type="button"><span>&#128172;</span><span>Chat</span></button>
     <button class="mob-nav-btn" data-view="owner" type="button"><span>&#128081;</span><span>Owner</span></button>
   </nav>
@@ -5237,13 +5045,11 @@ alpha</textarea>
       const navBtns = document.querySelectorAll('.nav-btn');
       const views = {
         profile: document.getElementById('view-profile'),
-        tools: document.getElementById('view-tools'),
         chat: document.getElementById('view-chat'),
         owner: document.getElementById('view-owner')
       };
 
       function switchView(viewName, scrollToId = null) {
-        if (viewName === 'cyber' || viewName === 'more') viewName = 'tools';
         if (!views[viewName]) return;
         Object.entries(views).forEach(([k, el]) => el.classList.toggle('active-view', k === viewName));
         navBtns.forEach(btn => btn.classList.toggle('nav-active', btn.dataset.view === viewName));
@@ -5264,29 +5070,6 @@ alpha</textarea>
         el.addEventListener('click', () => switchView(el.dataset.jumpView, el.dataset.jumpId || null));
       });
 
-      // Unified Tools & Cyber Category Filter + Live Search
-      const toolSearchInput = document.getElementById('toolSearchInput');
-      const toolCatBtns = document.querySelectorAll('.tool-cat-btn');
-      let activeToolCat = 'all';
-
-      function filterUnifiedTools() {
-        const q = (toolSearchInput ? toolSearchInput.value : '').trim().toLowerCase();
-        document.querySelectorAll('#unifiedToolsGrid .tool-card').forEach(card => {
-          const catMatch = activeToolCat === 'all' || card.dataset.cat === activeToolCat;
-          const txtMatch = !q || card.textContent.toLowerCase().includes(q) || (card.id || '').toLowerCase().includes(q);
-          card.style.display = (catMatch && txtMatch) ? '' : 'none';
-        });
-      }
-
-      toolCatBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeToolCat = btn.dataset.cat;
-          toolCatBtns.forEach(b => b.classList.toggle('nav-active', b === btn));
-          filterUnifiedTools();
-        });
-      });
-      if (toolSearchInput) toolSearchInput.addEventListener('input', filterUnifiedTools);
-
       // Command Palette
       const cmdOverlay = document.getElementById('cmdOverlay');
       const cmdSearch = document.getElementById('cmdSearch');
@@ -5294,25 +5077,10 @@ alpha</textarea>
       const commands = [
         { name: 'Profile Stage', tag: 'VIEW', action: () => switchView('profile') },
         { name: 'Flip WeDark ID Pass', tag: 'ACTION', action: () => { switchView('profile'); toggleFlip(); } },
-        { name: 'Password Forge (CSPRNG)', tag: 'CYBER', action: () => switchView('tools', 'password') },
-        { name: 'Base64 / Hex / URL Codec', tag: 'CYBER', action: () => switchView('tools', 'encoder') },
-        { name: 'SHA-256 / SHA-512 Hasher', tag: 'CYBER', action: () => switchView('tools', 'hasher') },
-        { name: 'UUID v4 Forge', tag: 'CYBER', action: () => switchView('tools', 'uuid') },
-        { name: 'IPv4 CIDR / Subnet Calculator', tag: 'NET', action: () => switchView('tools', 'subnet') },
-        { name: 'JWT Decoder', tag: 'CYBER', action: () => switchView('tools', 'jwt') },
-        { name: 'JSON Formatter & Validator', tag: 'DEV', action: () => switchView('tools', 'json') },
-        { name: 'QR Code Generator', tag: 'DEV', action: () => switchView('tools', 'qr-gen') },
-        { name: 'Binary & Morse Converter', tag: 'CYBER', action: () => switchView('tools', 'bin-morse') },
-        { name: 'HTML & Banner Styler', tag: 'DEV', action: () => switchView('tools', 'html-styler') },
-        { name: 'URL & Query Parser', tag: 'NET', action: () => switchView('tools', 'url-parser') },
-        { name: 'Regex Tester', tag: 'DEV', action: () => switchView('tools', 'regex') },
-        { name: 'Timestamp & IST Converter', tag: 'DEV', action: () => switchView('tools', 'timestamp') },
-        { name: 'Text & Line Utility', tag: 'DEV', action: () => switchView('tools', 'text-lab') },
-        { name: 'Color & Gradient Studio', tag: 'DEV', action: () => switchView('tools', 'color-studio') },
-        { name: 'Browser & Client Inspector', tag: 'NET', action: () => switchView('tools', 'client-info') },
-        { name: 'Data & Speed Converter', tag: 'NET', action: () => switchView('tools', 'data-conv') },
-        { name: 'Linux Chmod Calculator', tag: 'NET', action: () => switchView('tools', 'chmod-calc') },
-        { name: 'Online Chat & Personal DM', tag: 'CHAT', action: () => switchView('chat') }
+        { name: 'Online Chat & Personal DM', tag: 'CHAT', action: () => switchView('chat') },
+        { name: 'Owner Vault', tag: 'ADMIN', action: () => switchView('owner') },
+        { name: 'Switch Theme', tag: 'ACTION', action: () => applyTheme(currentThemeIdx + 1) },
+        { name: 'Cycle Background FX', tag: 'ACTION', action: () => bgModeBtn.click() }
       ];
 
       function renderCmdList(filter = '') {
@@ -5386,13 +5154,11 @@ alpha</textarea>
       document.getElementById('genjutsuBtn').addEventListener('click', triggerGenjutsuFlash);
 
       const istClock = document.getElementById('istClock');
-      const liveEpochBadge = document.getElementById('liveEpochBadge');
       function updateClocks() {
         const now = new Date();
         istClock.textContent = 'IST ' + new Intl.DateTimeFormat('en-IN', {
           timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
         }).format(now);
-        liveEpochBadge.textContent = `EPOCH: ${Math.floor(now.getTime() / 1000)}`;
       }
       updateClocks();
       setInterval(updateClocks, 1000);
@@ -5701,66 +5467,7 @@ alpha</textarea>
         });
       })();
 
-      /* ======================================================================
-         5. CYBER TOOLS & MORE TOOLS LOGIC
-         ====================================================================== */
-      // Password Forge
-      const pwOut = document.getElementById('pwOut');
-      function generatePassword() {
-        const len = Math.min(64, Math.max(8, parseInt(document.getElementById('pwLen').value, 10) || 20));
-        let pool = 'abcdefghijklmnopqrstuvwxyz';
-        if (document.getElementById('pwUpper').checked) pool += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-        if (document.getElementById('pwNum').checked) pool += '0123456789';
-        if (document.getElementById('pwSym').checked) pool += '!@#$%^&*()-_=+[]{}|;:,.<>?';
-        const arr = new Uint32Array(len); crypto.getRandomValues(arr);
-        pwOut.textContent = Array.from(arr, n => pool[n % pool.length]).join('');
-        const entropy = Math.round(len * Math.log2(pool.length));
-        const fill = document.getElementById('pwStrengthFill');
-        document.getElementById('pwEntropyLabel').textContent = `ENTROPY: ${entropy} bits`;
-        fill.style.width = `${Math.min(100, Math.round((entropy / 128) * 100))}%`;
-        fill.style.backgroundColor = entropy >= 90 ? '#10b981' : entropy >= 60 ? '#f59e0b' : '#ef4444';
-      }
-      document.getElementById('genPwBtn').addEventListener('click', generatePassword);
-      document.getElementById('copyPwBtn').addEventListener('click', () => copyText(pwOut.textContent, 'Password copied'));
-      generatePassword();
-
-      // Codec
-      const codecIn = document.getElementById('codecIn'), codecOut = document.getElementById('codecOut'), codecMode = document.getElementById('codecMode');
       const bytesToB64 = b => { let s = ''; b.forEach(x => s += String.fromCharCode(x)); return btoa(s); };
-      const b64ToBytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-      document.getElementById('encBtn').addEventListener('click', () => {
-        const v = codecIn.value;
-        try {
-          if (codecMode.value === 'b64') codecOut.textContent = bytesToB64(new TextEncoder().encode(v));
-          else if (codecMode.value === 'url') codecOut.textContent = encodeURIComponent(v);
-          else codecOut.textContent = Array.from(new TextEncoder().encode(v)).map(b => b.toString(16).padStart(2, '0')).join('');
-        } catch (e) { codecOut.textContent = `Encode error: ${e.message}`; }
-      });
-      document.getElementById('decBtn').addEventListener('click', () => {
-        const v = codecIn.value.trim();
-        try {
-          if (codecMode.value === 'b64') codecOut.textContent = new TextDecoder().decode(b64ToBytes(v));
-          else if (codecMode.value === 'url') codecOut.textContent = decodeURIComponent(v);
-          else {
-            const clean = v.replace(/\s+/g, '');
-            if (clean.length % 2 !== 0 || !/^[0-9a-fA-F]+$/.test(clean)) throw new Error('Invalid hex');
-            codecOut.textContent = new TextDecoder().decode(new Uint8Array(clean.match(/.{2}/g).map(h => parseInt(h, 16))));
-          }
-        } catch (e) { codecOut.textContent = `Decode error: ${e.message}`; }
-      });
-      document.getElementById('copyCodecBtn').addEventListener('click', () => copyText(codecOut.textContent, 'Codec output copied'));
-
-      // SHA Hasher
-      const hashOut = document.getElementById('hashOut');
-      document.getElementById('hashBtn').addEventListener('click', async () => {
-        const data = new TextEncoder().encode(document.getElementById('hashIn').value);
-        const buf = await crypto.subtle.digest(document.getElementById('hashAlgo').value, data);
-        hashOut.textContent = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-      });
-      document.getElementById('copyHashBtn').addEventListener('click', () => copyText(hashOut.textContent, 'Hash copied'));
-
-      // UUID v4
-      const uuidOut = document.getElementById('uuidOut');
       const makeUUID = () => {
         if (crypto.randomUUID) return crypto.randomUUID();
         const b = new Uint8Array(16); crypto.getRandomValues(b);
@@ -5768,180 +5475,11 @@ alpha</textarea>
         const h = Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
         return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`;
       };
-      const genUUIDs = () => {
-        const n = Math.min(20, Math.max(1, parseInt(document.getElementById('uuidCount').value, 10) || 1));
-        uuidOut.textContent = Array.from({ length: n }, makeUUID).join('\n');
-      };
-      document.getElementById('uuidBtn').addEventListener('click', genUUIDs);
-      document.getElementById('copyUuidBtn').addEventListener('click', () => copyText(uuidOut.textContent, 'UUID(s) copied'));
-      genUUIDs();
-
-      // Subnet
-      const intToIp = n => [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.');
-      function calcSubnet() {
-        const m = document.getElementById('cidrInput').value.trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/);
-        if (!m) return showToast('Invalid CIDR');
-        const oct = m.slice(1, 5).map(Number), p = Number(m[5]);
-        if (oct.some(o => o > 255) || p > 32) return showToast('IPv4 out of range');
-        const ip = ((oct[0] << 24) | (oct[1] << 16) | (oct[2] << 8) | oct[3]) >>> 0;
-        const mask = p === 0 ? 0 : (0xffffffff << (32 - p)) >>> 0;
-        const net = (ip & mask) >>> 0, bcast = (net | (~mask >>> 0)) >>> 0;
-        const usable = p >= 31 ? (p === 32 ? 1 : 2) : Math.pow(2, 32 - p) - 2;
-        document.getElementById('subNet').textContent = `${intToIp(net)}/${p}`;
-        document.getElementById('subBcast').textContent = intToIp(bcast);
-        document.getElementById('subMask').textContent = intToIp(mask);
-        document.getElementById('subHosts').textContent = usable.toLocaleString();
-        document.getElementById('subRange').textContent = `${intToIp(p >= 31 ? net : (net + 1) >>> 0)} — ${intToIp(p >= 31 ? bcast : (bcast - 1) >>> 0)}`;
+      function makeQuickPassword(len = 20) {
+        const pool = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()-_=+';
+        const arr = new Uint32Array(len); crypto.getRandomValues(arr);
+        return Array.from(arr, n => pool[n % pool.length]).join('');
       }
-      document.getElementById('calcSubnetBtn').addEventListener('click', calcSubnet);
-      calcSubnet();
-
-      // JWT & JSON
-      const jwtOut = document.getElementById('jwtOut');
-      const decB64Url = s => new TextDecoder().decode(b64ToBytes(s.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - (s.length % 4)) % 4)));
-      document.getElementById('decodeJwtBtn').addEventListener('click', () => {
-        const parts = document.getElementById('jwtIn').value.trim().split('.');
-        if (parts.length < 2) return (jwtOut.textContent = 'Invalid JWT format');
-        try { jwtOut.textContent = JSON.stringify({ header: JSON.parse(decB64Url(parts[0])), payload: JSON.parse(decB64Url(parts[1])) }, null, 2); }
-        catch (e) { jwtOut.textContent = `JWT error: ${e.message}`; }
-      });
-      document.getElementById('copyJwtBtn').addEventListener('click', () => copyText(jwtOut.textContent, 'Decoded JWT copied'));
-
-      const jsonIn = document.getElementById('jsonIn'), jsonOut = document.getElementById('jsonOut');
-      document.getElementById('jsonBeautifyBtn').addEventListener('click', () => { try { jsonOut.textContent = JSON.stringify(JSON.parse(jsonIn.value), null, 2); } catch (e) { jsonOut.textContent = `JSON Error: ${e.message}`; } });
-      document.getElementById('jsonMinifyBtn').addEventListener('click', () => { try { jsonOut.textContent = JSON.stringify(JSON.parse(jsonIn.value)); } catch (e) { jsonOut.textContent = `JSON Error: ${e.message}`; } });
-      document.getElementById('copyJsonBtn').addEventListener('click', () => copyText(jsonOut.textContent, 'JSON copied'));
-
-      // HTML Styler
-      const hText = document.getElementById('htmlText'), hCol = document.getElementById('htmlColor'), hSize = document.getElementById('htmlSize'),
-            hBold = document.getElementById('htmlBold'), hItalic = document.getElementById('htmlItalic'), hGlow = document.getElementById('htmlGlow'),
-            hPrev = document.getElementById('htmlPreview'), hOut = document.getElementById('htmlCodeOut');
-      function renderHtmlStyler() {
-        const col = hCol.value, size = Math.min(42, Math.max(10, parseInt(hSize.value, 10) || 18));
-        const st = [`color:${col}`, `font-size:${size}px`];
-        if (hBold.checked) st.push('font-weight:bold');
-        if (hItalic.checked) st.push('font-style:italic');
-        if (hGlow.checked) st.push(`text-shadow:0 0 10px ${col}`);
-        const markup = `<span style="${st.join(';')}">${escapeHtml(hText.value || 'Sample')}</span>`;
-        hPrev.innerHTML = markup; hOut.textContent = markup;
-      }
-      [hText, hCol, hSize, hBold, hItalic, hGlow].forEach(el => { el.addEventListener('input', renderHtmlStyler); el.addEventListener('change', renderHtmlStyler); });
-      document.getElementById('copyHtmlBtn').addEventListener('click', () => copyText(hOut.textContent, 'HTML snippet copied'));
-      renderHtmlStyler();
-
-      // URL Parser
-      function parseURL() {
-        try {
-          const u = new URL(document.getElementById('urlIn').value.trim());
-          document.getElementById('uProto').textContent = u.protocol;
-          document.getElementById('uHost').textContent = u.port ? `${u.hostname}:${u.port}` : u.hostname;
-          document.getElementById('uPath').textContent = u.pathname || '/';
-          document.getElementById('uHash').textContent = u.hash || '(none)';
-          const p = {}; for (const [k, v] of u.searchParams.entries()) p[k] = k in p ? [].concat(p[k], v) : v;
-          document.getElementById('uParamsOut').textContent = Object.keys(p).length ? JSON.stringify(p, null, 2) : 'No query parameters.';
-        } catch (e) { document.getElementById('uParamsOut').textContent = `Invalid URL: ${e.message}`; }
-      }
-      document.getElementById('parseUrlBtn').addEventListener('click', parseURL);
-      parseURL();
-
-      // Regex
-      const rPat = document.getElementById('regexPattern'), rFlg = document.getElementById('regexFlags'), rTxt = document.getElementById('regexText'),
-            rBox = document.getElementById('regexHighlightBox'), rBadge = document.getElementById('regexCountBadge');
-      function runRegex() {
-        if (!rPat.value) { rBadge.textContent = '0 MATCHES'; rBox.textContent = rTxt.value; return; }
-        try {
-          const re = new RegExp(rPat.value, rFlg.value.includes('g') ? rFlg.value : rFlg.value + 'g');
-          let count = 0, last = 0, out = '';
-          for (const m of rTxt.value.matchAll(re)) {
-            if (!m[0]) continue;
-            count++; out += escapeHtml(rTxt.value.slice(last, m.index)) + `<span class="regex-highlight">${escapeHtml(m[0])}</span>`;
-            last = m.index + m[0].length;
-          }
-          out += escapeHtml(rTxt.value.slice(last));
-          rBadge.textContent = `${count} MATCH${count === 1 ? '' : 'ES'}`;
-          rBox.innerHTML = out || '(empty)';
-        } catch (e) { rBadge.textContent = 'INVALID'; rBox.textContent = `Regex Error: ${e.message}`; }
-      }
-      [rPat, rFlg, rTxt].forEach(el => el.addEventListener('input', runRegex));
-      runRegex();
-
-      // Timestamp
-      const epochIn = document.getElementById('epochIn'), dateIn = document.getElementById('dateIn'), tsOut = document.getElementById('tsOut');
-      function formatEpoch(raw) {
-        const n = Number(raw);
-        if (!Number.isFinite(n)) return (tsOut.textContent = 'Invalid timestamp');
-        const ms = Math.abs(n) < 1e12 ? n * 1000 : n, d = new Date(ms);
-        const ist = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'full', timeStyle: 'long' }).format(d);
-        tsOut.textContent = `IST: ${ist}\nUTC: ${d.toUTCString()}\nISO: ${d.toISOString()}\nSEC: ${Math.floor(ms / 1000)}`;
-      }
-      document.getElementById('nowEpochBtn').addEventListener('click', () => { epochIn.value = Math.floor(Date.now() / 1000); formatEpoch(epochIn.value); });
-      document.getElementById('epochToDateBtn').addEventListener('click', () => formatEpoch(epochIn.value.trim()));
-      document.getElementById('dateToEpochBtn').addEventListener('click', () => {
-        if (!dateIn.value) return showToast('Select a date first');
-        const ms = new Date(dateIn.value).getTime(); epochIn.value = Math.floor(ms / 1000); formatEpoch(ms);
-      });
-      epochIn.value = Math.floor(Date.now() / 1000);
-      formatEpoch(epochIn.value);
-
-      // Text Lab
-      const tIn = document.getElementById('textLabIn');
-      function updateTextStats() {
-        const v = tIn.value;
-        document.getElementById('stChars').textContent = v.length;
-        document.getElementById('stWords').textContent = v.trim() ? v.trim().split(/\s+/).length : 0;
-        document.getElementById('stLines').textContent = v ? v.split(/\r?\n/).length : 0;
-        document.getElementById('stBytes').textContent = new TextEncoder().encode(v).length;
-      }
-      tIn.addEventListener('input', updateTextStats);
-      document.querySelectorAll('[data-tx]').forEach(btn => btn.addEventListener('click', () => {
-        const m = btn.dataset.tx, v = tIn.value;
-        if (m === 'upper') tIn.value = v.toUpperCase();
-        else if (m === 'lower') tIn.value = v.toLowerCase();
-        else if (m === 'reverse') tIn.value = Array.from(v).reverse().join('');
-        else if (m === 'sort') tIn.value = v.split(/\r?\n/).sort((a, b) => a.localeCompare(b)).join('\n');
-        else if (m === 'dedupe') tIn.value = [...new Set(v.split(/\r?\n/))].join('\n');
-        else if (m === 'trim') tIn.value = v.split(/\r?\n/).filter(l => l.trim() !== '').join('\n');
-        updateTextStats();
-      }));
-      document.getElementById('copyTextLabBtn').addEventListener('click', () => copyText(tIn.value, 'Text copied'));
-      updateTextStats();
-
-      // Color Studio
-      const c1 = document.getElementById('col1'), c2 = document.getElementById('col2'), ang = document.getElementById('gradAngle'),
-            gPrev = document.getElementById('gradPreview'), cOut = document.getElementById('colorOut'), cBadge = document.getElementById('contrastBadge');
-      const hexRgb = h => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
-      const lum = (r, g, b) => [r, g, b].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
-      function updateColors() {
-        const grad = `linear-gradient(${parseInt(ang.value, 10) || 135}deg, ${c1.value}, ${c2.value})`;
-        gPrev.style.background = grad;
-        const [r, g, b] = hexRgb(c1.value), l = lum(r, g, b);
-        cBadge.textContent = `VS DARK: ${((Math.max(l, 0.005) + 0.05) / (Math.min(l, 0.005) + 0.05)).toFixed(2)}:1`;
-        cOut.textContent = `HEX: ${c1.value.toUpperCase()} | RGB: rgb(${r}, ${g}, ${b})\nCSS: background: ${grad};`;
-      }
-      [c1, c2, ang].forEach(el => el.addEventListener('input', updateColors));
-      document.getElementById('copyGradBtn').addEventListener('click', () => copyText(cOut.textContent, 'Color & CSS copied'));
-      updateColors();
-
-      // Client Inspector
-      const clientGrid = document.getElementById('clientGrid');
-      let clientData = {};
-      function renderClient() {
-        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-        clientData = {
-          online: navigator.onLine ? 'ONLINE' : 'OFFLINE',
-          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-          language: navigator.language,
-          platform: navigator.userAgentData ? navigator.userAgentData.platform : (navigator.platform || 'Unknown'),
-          screen: `${screen.width}x${screen.height} (${devicePixelRatio}x)`,
-          viewport: `${innerWidth}x${innerHeight}`,
-          cpuCores: navigator.hardwareConcurrency || 'N/A',
-          network: conn ? `${conn.effectiveType || '?'} (${conn.downlink || '?'} Mbps)` : 'N/A'
-        };
-        clientGrid.innerHTML = Object.entries(clientData).map(([k, v]) => `<div class="mini-tile"><div class="mini-label">${k.toUpperCase()}</div><div class="mini-val">${escapeHtml(String(v))}</div></div>`).join('');
-      }
-      document.getElementById('refreshClientBtn').addEventListener('click', () => { renderClient(); showToast('Refreshed'); });
-      document.getElementById('copyClientBtn').addEventListener('click', () => copyText(JSON.stringify({ ...clientData, userAgent: navigator.userAgent }, null, 2), 'Client report copied'));
-      renderClient();
 
       /* ======================================================================
          6. FLOATING AI BOT POPUP ENGINE (FREE NO-KEY WORLD AI + OPTIONAL GEMINI)
@@ -6128,8 +5666,7 @@ ${sumData.extract}`;
 
         // 1. Live local site actions & instant crypto tools
         if (low.includes('generate password') || low === 'password' || low.includes('strong password')) {
-          generatePassword();
-          return { html: `Forged a fresh 20-char CSPRNG password:<br><code>${escapeHtml(pwOut.textContent)}</code>` };
+          return { html: `Forged a fresh 20-char CSPRNG password:<br><code>${escapeHtml(makeQuickPassword(20))}</code>` };
         }
         if (low.includes('generate uuid') || low === 'uuid' || low === 'gen uuid') {
           return { html: `Generated RFC 4122 UUID v4:<br><code>${escapeHtml(makeUUID())}</code>` };
@@ -6160,14 +5697,6 @@ ${sumData.extract}`;
         if (low === 'genjutsu') {
           triggerGenjutsuFlash();
           return { text: 'Genjutsu pulse activated.' };
-        }
-        if (low === 'open subnet' || low === 'open cidr') {
-          switchView('tools', 'subnet');
-          return { text: 'Opened the IPv4 CIDR / Subnet Calculator.' };
-        }
-        if (low === 'open cyber tools' || low === 'open tools' || low === 'open more tools') {
-          switchView('tools');
-          return { text: 'Switched to the unified Cyber & Utility Tools Lab.' };
         }
         if (low.includes('who is aakash') || low.includes('about aakash')) {
           return { text: 'Aakash Singh Rajput (@therajputaakash) is a creator and tech explorer — focused on tech & networking, custom tunneling setups, WeDark Network, local AI experiments, and personal mastery.' };
@@ -6287,72 +5816,6 @@ ${sumData.extract}`;
       // Make AI Popup draggable by its header
       const aiHeaderEl = aiPopup.querySelector('.ai-header');
       makeDraggable(aiHeaderEl, aiPopup);
-
-      /* ======================================================================
-         8. NEW TOOLS LOGIC (QR, BINARY/MORSE, DATA CONVERTER, CHMOD)
-         ====================================================================== */
-      // QR Code Generator
-      const qrInput = document.getElementById('qrInput');
-      const qrImg = document.getElementById('qrImg');
-      const downloadQrBtn = document.getElementById('downloadQrBtn');
-      function updateQR() {
-        const txt = qrInput.value.trim() || 'https://t.me/therajputaakash';
-        const url = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(txt)}`;
-        qrImg.src = url;
-        downloadQrBtn.href = url;
-      }
-      document.getElementById('genQrBtn').addEventListener('click', updateQR);
-      updateQR();
-
-      // Binary & Morse Converter
-      const sigIn = document.getElementById('sigIn');
-      const sigOut = document.getElementById('sigOut');
-      const MORSE = { A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..','0':'-----','1':'.----','2':'..---','3':'...--','4':'....-','5':'.....','6':'-....','7':'--...','8':'---..','9':'----.',' ':'/' };
-      document.getElementById('toBinBtn').addEventListener('click', () => {
-        sigOut.textContent = Array.from(new TextEncoder().encode(sigIn.value)).map(b => b.toString(2).padStart(8, '0')).join(' ');
-      });
-      document.getElementById('fromBinBtn').addEventListener('click', () => {
-        try {
-          const bits = sigIn.value.trim().split(/\s+/).filter(Boolean);
-          sigOut.textContent = new TextDecoder().decode(new Uint8Array(bits.map(b => parseInt(b, 2))));
-        } catch { sigOut.textContent = 'Invalid binary input (use 8-bit space-separated bytes)'; }
-      });
-      document.getElementById('toMorseBtn').addEventListener('click', () => {
-        sigOut.textContent = sigIn.value.toUpperCase().split('').map(c => MORSE[c] || c).join(' ');
-      });
-      document.getElementById('copySigBtn').addEventListener('click', () => copyText(sigOut.textContent, 'Signal output copied'));
-
-      // Data & Bandwidth Converter
-      const dataVal = document.getElementById('dataVal');
-      const dataUnit = document.getElementById('dataUnit');
-      const dataOut = document.getElementById('dataOut');
-      function updateDataConv() {
-        const v = parseFloat(dataVal.value) || 0;
-        const u = dataUnit.value;
-        let bytes = v;
-        if (u === 'KB') bytes = v * 1024;
-        else if (u === 'MB') bytes = v * 1024 * 1024;
-        else if (u === 'GB') bytes = v * 1024 * 1024 * 1024;
-        else if (u === 'Mbps') bytes = (v * 1000 * 1000) / 8;
-        const kb = bytes / 1024, mb = kb / 1024, gb = mb / 1024, mbps = (bytes * 8) / 1e6;
-        dataOut.textContent = `Bytes: ${Math.round(bytes).toLocaleString()}\nKB:    ${kb.toFixed(2)} KB\nMB:    ${mb.toFixed(4)} MB\nGB:    ${gb.toFixed(6)} GB\nSpeed: ${mbps.toFixed(2)} Mbps (${mb.toFixed(2)} MB/s)`;
-      }
-      dataVal.addEventListener('input', updateDataConv);
-      dataUnit.addEventListener('change', updateDataConv);
-      updateDataConv();
-
-      // Linux Chmod Calculator
-      const chmodOut = document.getElementById('chmodOut');
-      function updateChmod() {
-        const roles = { u: 0, g: 0, o: 0 };
-        document.querySelectorAll('.chm').forEach(cb => { if (cb.checked) roles[cb.dataset.role] += Number(cb.dataset.val); });
-        const sym = n => ((n & 4) ? 'r' : '-') + ((n & 2) ? 'w' : '-') + ((n & 1) ? 'x' : '-');
-        const oct = `${roles.u}${roles.g}${roles.o}`;
-        chmodOut.textContent = `chmod ${oct} file.sh  (-${sym(roles.u)}${sym(roles.g)}${sym(roles.o)})`;
-      }
-      document.querySelectorAll('.chm').forEach(cb => cb.addEventListener('change', updateChmod));
-      document.getElementById('copyChmodBtn').addEventListener('click', () => copyText(chmodOut.textContent, 'Chmod command copied'));
-      updateChmod();
 
       /* ======================================================================
          8.5. SUPABASE CLOUD ENGINE (INITIALIZED BEFORE CHAT, DM & OWNER)
@@ -7838,12 +7301,7 @@ ${sumData.extract}`;
       let otpExpiresAt = 0;
       let otpCountdownTimer = null;
 
-      const DEFAULT_DIRECTORY = [
-        { username: 'therajputaakash', phone: '9100000001', bio: 'Supreme Admin • WeDark Network' },
-        { username: 'wedarknetwork', phone: '9100000002', bio: 'WeDark Network Desk' },
-        { username: 'wedark_dev', phone: '9100000003', bio: 'Web & AI Builder' },
-        { username: 'cyber_ops', phone: '9100000004', bio: 'Tunneling & Networking' }
-      ];
+      const DEFAULT_DIRECTORY = [];
 
       function normalizePhone(raw) {
         return raw.replace(/\D/g, '');
@@ -8509,6 +7967,11 @@ ${sumData.extract}`;
           dmUserList.appendChild(directBtn);
         }
 
+        if (filtered.length === 0 && q.length < 2) {
+          dmUserList.innerHTML = `<div style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--text-muted);text-align:center;padding:18px 8px;line-height:1.5;">No chats yet.<br/>Search any <strong>@username</strong> above to start a direct chat.</div>`;
+          return;
+        }
+
         filtered.forEach(u => {
           const btn = document.createElement('button');
           btn.type = 'button';
@@ -8518,6 +7981,20 @@ ${sumData.extract}`;
           dmUserList.appendChild(btn);
         });
       }
+
+      // Wire 3-Tab DM Sidebar Switcher (Chats / Rooms / Friends)
+      const dmSidePanes = {
+        chats: document.getElementById('dmPaneChats'),
+        rooms: document.getElementById('dmPaneRooms'),
+        friends: document.getElementById('dmPaneFriends')
+      };
+      document.querySelectorAll('.dm-side-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.dmTab;
+          document.querySelectorAll('.dm-side-tab').forEach(b => b.classList.toggle('active', b === btn));
+          Object.entries(dmSidePanes).forEach(([k, el]) => { if (el) el.classList.toggle('dm-hidden', k !== t); });
+        });
+      });
 
       dmUserSearch.addEventListener('input', () => renderDmDirectory(dmUserSearch.value));
 
